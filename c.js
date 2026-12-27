@@ -284,7 +284,7 @@ var cr=F.P.rotation.y,ta=F.ry===undefined?cr:F.ry,da=(ta-cr+Math.PI*3)%(Math.PI*
 function sdg(b){return /left|[_.]l$|[_.]l[_.]/i.test(b.name||'')?1:-1}
 function fgRest(F,b){var j;for(j=0;j<F.sv.length;j++)if(F.sv[j][0]===b){b.quaternion.copy(F.sv[j][1]);return}}
 function fgPose(F,b,ax,ang){fgRest(F,b);if(!b.parent)return;var pq=new T.Quaternion();b.parent.getWorldQuaternion(pq);var dq=new T.Quaternion().setFromAxisAngle(ax,ang),r=b.quaternion.clone();b.quaternion.copy(pq.clone().invert().multiply(dq).multiply(pq).multiply(r))}
-function fgWalk(F,mv){F.amp+=((mv?1:0)-F.amp)*.2;if(mv)F.ph+=.055;var s=Math.sin(F.ph)*F.amp;
+function fgWalk(F,mv){F.amp+=((mv?1:0)-F.amp)*.2;var dd=F.lx===undefined?0:Math.min(.05,Math.hypot(F.x-F.lx,F.z-F.lz));F.lx=F.x;F.lz=F.z;if(mv)F.ph+=dd*5.8;var s=Math.sin(F.ph)*F.amp;
 if(F.amp>.03){F.P.updateMatrixWorld(true);var ax=new T.Vector3(1,0,0).applyQuaternion(F.P.getWorldQuaternion(new T.Quaternion()));
 F.th.forEach(function(b){fgPose(F,b,ax,s*.32*sdg(b))});F.ar.forEach(function(b){fgPose(F,b,ax,-s*.3*sdg(b))});F.posed=1}
 else if(F.posed){F.th.concat(F.ar).forEach(function(b){fgRest(F,b)});F.posed=0}}
