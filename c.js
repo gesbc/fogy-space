@@ -56,13 +56,13 @@ o+=rc(x-w*.31,yb-h*1.0,w*.62,h*.14,w*.12,'url(#kb)','#aab1bd',1.3);
 return o;
 }
 // the room: a bridge with side walls, angled corner walls, a back wall, a ceiling and a floor
-var CE=[[0,0],[448,0],[372,80],[273,150],[175,150],[76,80]];
-var FL=[[0,512],[448,512],[372,418],[273,335],[175,335],[76,418]];
+var CE=[[0,0],[448,0],[372,80],[252,190],[196,190],[76,80]];
+var FL=[[0,512],[448,512],[372,418],[252,300],[196,300],[76,418]];
 var LW=[[0,0],[76,80],[76,418],[0,512]],RW=mir(LW);
-var LA=[[76,80],[175,150],[175,335],[76,418]],RA=mir(LA);
-var BK=[[175,150],[273,150],[273,335],[175,335]];
-var LAH=[[92,104],[165,157],[165,330],[92,396]],RAH=mir(LAH);
-var BKH=rr(187,164,74,158,18);
+var LA=[[76,80],[196,190],[196,300],[76,418]],RA=mir(LA);
+var BK=[[196,190],[252,190],[252,300],[196,300]];
+var LAH=[[94,108],[186,194],[186,296],[94,392]],RAH=mir(LAH);
+var BKH=rr(204,200,40,90,12);
 function pn(outer,holes,fill){return '<path fill-rule="evenodd" d="M'+pts(outer)+'Z'+holes.map(function(h){return typeof h==='string'?h:'M'+pts(h)+'Z'}).join('')+'" fill="'+fill+'" stroke="#a3abb8" stroke-width="1.4" stroke-linejoin="round"/>'}
 var clipD='M'+[CE,FL,LW,RW,LA,RA,BK].map(function(a){return pts(a)}).join('ZM')+'Z'+[LAH,RAH].map(function(h){return 'M'+pts(h)+'Z'}).join('')+BKH;
 var o=[];
@@ -117,12 +117,12 @@ o.push(ln([xl,yt],[xl,yb],'#aeb5c1',1.2,.5));
 o.push(ln([xr,yt],[xr,yb],'#aeb5c1',1.2,.5));
 });
 // curved ceiling light band, with a blue edge
-o.push(pl([[76,80],[175,150],[273,150],[372,80]],'#ffffff',9,.95));
-o.push(pl([[76,86],[175,156],[273,156],[372,86]],'#5ec8ff',2,.8));
+o.push(pl([[76,80],[196,190],[252,190],[372,80]],'#ffffff',9,.95));
+o.push(pl([[76,86],[196,196],[252,196],[372,86]],'#5ec8ff',2,.8));
 o.push('<path d="M0 46Q224 -34 448 46" fill="none" stroke="#ffffff" stroke-width="13" opacity=".95"/>');
 o.push('<path d="M0 55Q224 -25 448 55" fill="none" stroke="#5ec8ff" stroke-width="2" opacity=".8"/>');
 // corner struts where the walls meet
-[[76,80,418,10],[175,150,335,6]].forEach(function(s){
+[[76,80,418,10],[196,190,300,5]].forEach(function(s){
 var xl=s[0],yt=s[1],yb=s[2],w=s[3];
 o.push(poly([[xl-w/2,yt-6],[xl+w/2,yt-3],[xl+w/2,yb+3],[xl-w/2,yb+6]],'url(#kst)','stroke="#9aa2af" stroke-width="1"'));
 o.push(ln([xl,yt],[xl,yb],'#5ec8ff',1.5,.75));
@@ -134,15 +134,15 @@ o.push(ln([xr,yt],[xr,yb],'#5ec8ff',1.5,.75));
 o.push('<path d="'+BKH+'" fill="none" stroke="#ffffff" stroke-width="3"/><path d="'+BKH+'" fill="none" stroke="#5ec8ff" stroke-width="1.4" opacity=".7" transform="translate(0 0)"/>');
 [LAH,RAH].forEach(function(h){o.push('<path d="M'+pts(h)+'Z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/><path d="M'+pts(h)+'Z" fill="none" stroke="#8f98a8" stroke-width=".8" stroke-linejoin="round" transform="translate(1.2 1.2)"/>')});
 // floor corner outline in blue light, and a base strip on the side walls
-o.push(pl([[0,512],[76,418],[175,335],[273,335],[372,418],[448,512]],'#5ec8ff',2.5,.9));
+o.push(pl([[0,512],[76,418],[196,300],[252,300],[372,418],[448,512]],'#5ec8ff',2.5,.9));
 o.push(pl([[0,490],[76,404]],'#5ec8ff',1.5,.6));o.push(pl([[448,490],[372,404]],'#5ec8ff',1.5,.6));
 // the central deck with the console in front of the back wall
-o.push('<ellipse cx="224" cy="395" rx="150" ry="34" fill="url(#kg)"/>');
-o.push(poly([[160,352],[288,352],[300,362],[148,362]],'url(#kt)','stroke="#c9ced8"'));
-o.push(poly([[148,362],[300,362],[300,392],[148,392]],'url(#kfr)','stroke="#aeb5c1"'));
-o.push(poly([[168,354],[216,354],[219,360],[164,360]],'url(#ksc)','stroke="#5ec8ff" stroke-width=".8"'));
-o.push(poly([[232,354],[280,354],[284,360],[229,360]],'url(#ksc)','stroke="#5ec8ff" stroke-width=".8"'));
-o.push(ln([152,384],[296,384],'#5ec8ff',2,.85));
+o.push('<ellipse cx="224" cy="326" rx="110" ry="22" fill="url(#kg)"/>');
+o.push(poly([[184,306],[264,306],[272,312],[176,312]],'url(#kt)','stroke="#c9ced8"'));
+o.push(poly([[176,312],[272,312],[272,330],[176,330]],'url(#kfr)','stroke="#aeb5c1"'));
+o.push(poly([[188,307],[218,307],[220,311],[185,311]],'url(#ksc)','stroke="#5ec8ff" stroke-width=".6"'));
+o.push(poly([[230,307],[260,307],[263,311],[228,311]],'url(#ksc)','stroke="#5ec8ff" stroke-width=".6"'));
+o.push(ln([180,325],[268,325],'#5ec8ff',1.5,.85));
 // side consoles along the walls, then the seats
 o.push(wallBox(-1,.92,.74,64,78));
 o.push(wallBox(1,.92,.74,64,78));
