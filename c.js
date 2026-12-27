@@ -182,7 +182,7 @@ cam.lookAt(BX,BY,BZ);disc.lookAt(cam.position);
 rn.render(sc,cam);
 }
 function sit(){
-if(!T.GLTFLoader||!SE[0])return;
+if(!T.GLTFLoader||!SE[2])return;
 new T.GLTFLoader().load('https://raw.githubusercontent.com/gesbc/fogy-model/main/d0f188fc-9403-4695-8550-cb24fffdc698.glb',function(g){
 try{
 var m=g.scene,bx=new T.Box3().setFromObject(m),h=bx.max.y-bx.min.y||1,k=1.7/h,P=new T.Group(),th=[],sn=[],pl=new T.Plane(new T.Vector3(0,1,0),-.6);
@@ -192,7 +192,7 @@ if(o.isBone){var n=o.name||'';if(/upleg|thigh|up_leg/i.test(n))th.push(o);else i
 });
 if(th.length>=2){th.forEach(function(o){o.rotation.x-=1.5});sn.forEach(function(o){o.rotation.x+=1.5})}
 else{rn.localClippingEnabled=true;m.traverse(function(o){if(o.isMesh&&o.material){var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(x){x.clippingPlanes=[pl]})}})}
-P.add(m);P.rotation.y=Math.PI;P.position.set(0,-.23,-.02);SE[0].add(P);
+P.add(m);P.rotation.y=Math.PI;P.position.set(0,-.23,-.02);SE[2].add(P);
 }catch(e){}
 });
 }
