@@ -190,9 +190,9 @@ m.scale.setScalar(k);m.position.y=-bx.min.y*k;
 m.traverse(function(o){
 if(o.isBone){var n=o.name||'';if(/upleg|thigh|up_leg/i.test(n))th.push(o);else if(/calf|shin|lowleg|leg/i.test(n)&&!/upleg|thigh|up_leg/i.test(n))sn.push(o)}
 });
-if(th.length>=2){th.forEach(function(o){o.rotation.x-=1.5});sn.forEach(function(o){o.rotation.x+=1.5})}
+var hp=null;if(th.length>=2){var V=T.Vector3,Q=T.Quaternion;m.updateMatrixWorld(true);var aim=function(b,d){var c=null,i;for(i=0;i<b.children.length;i++)if(b.children[i].isBone){c=b.children[i];break}if(!c||!b.parent)return;m.updateMatrixWorld(true);var p0=new V(),p1=new V(),bq=new Q(),pq=new Q();b.getWorldPosition(p0);c.getWorldPosition(p1);var cur=p1.sub(p0).normalize(),dq=new Q().setFromUnitVectors(cur,new V(d[0],d[1],d[2]).normalize());b.getWorldQuaternion(bq);b.parent.getWorldQuaternion(pq);b.quaternion.copy(pq.invert().multiply(dq.multiply(bq)));b.updateMatrixWorld(true)};th.forEach(function(b){aim(b,[0,0,1])});sn.forEach(function(b){aim(b,[0,-1,0])});m.traverse(function(o){if(o.isBone&&/foot/i.test(o.name||'')&&!/toe/i.test(o.name||''))aim(o,[0,-.35,1])});m.updateMatrixWorld(true);hp=new V();th[0].getWorldPosition(hp);var h2=new V();th[1].getWorldPosition(h2);hp.add(h2).multiplyScalar(.5)}
 else{rn.localClippingEnabled=true;m.traverse(function(o){if(o.isMesh&&o.material){var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(x){x.clippingPlanes=[pl]})}})}
-P.add(m);P.rotation.y=Math.PI;P.position.set(0,-.23,-.02);SE[2].add(P);
+P.add(m);P.rotation.y=Math.PI;P.position.set(hp?hp.x:0,hp?.64-hp.y:-.23,hp?.02+hp.z:-.02);SE[2].add(P);
 }catch(e){}
 });
 }
