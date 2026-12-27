@@ -226,7 +226,7 @@ if(ag<140)amp+=1.2*(1-ag/140);
 sx=(Math.random()-.5)*2*amp;sy=(Math.random()-.5)*2*amp;
 }
 if(sw)ang+=.006;
-tz+=(ttz-tz)*.1;window._ob=30;uz=1-tz;UG.visible=true;disc.visible=false;if(window._U)updU(window._U);gt.needsUpdate=true;fxStep();fgStep();if(window._vl)window._vl.forEach(function(v){var t3=Date.now()/1000,k3=v.r?(Math.sin(t3*3.2)>.35?1:.06):(.5+.5*Math.sin(t3*9));v.m.opacity=.2+.8*k3;v.l.intensity=.1+1.5*k3});if(window._pt){window._pt.rotation.z+=.006;window._pt2.rotation.z-=.009;window._pt3.rotation.z+=.02}
+tz+=(ttz-tz)*.18;window._ob=30;uz=1-tz;UG.visible=true;disc.visible=false;if(window._U)updU(window._U);gt.needsUpdate=true;fxStep();fgStep();if(window._vl)window._vl.forEach(function(v){var t3=Date.now()/1000,k3=v.r?(Math.sin(t3*3.2)>.35?1:.06):(.5+.5*Math.sin(t3*9));v.m.opacity=.2+.8*k3;v.l.intensity=.1+1.5*k3});if(window._pt){window._pt.rotation.z+=.006;window._pt2.rotation.z-=.009;window._pt3.rotation.z+=.02}
 if(!dd0)SE.forEach(function(G){G.rotation.x=vy*.006+sy*.004;G.rotation.z=tl*.014+vx*.004+sx*.004;G.position.y=Math.abs(sy)*.01});
 dist+=(tgt-dist)*.12;
 var ce=Math.cos(el);
@@ -317,7 +317,7 @@ function fgHit(e){var F=window._fg;if(!F||!cam||!T||dd0)return 0;var rc=fgRay(e)
 function fgTap(e){var F=window._fg;if(!F||!cam||!T||dd0)return;
 if(fgHit(e)){if(F.seated){if((window._gs||0)<1)fgStand()}else fgSit();return}
 if(!F.seated){var pt=new T.Vector3();if(fgRay(e).ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),pt)){F.tx=pt.x;F.tz=pt.z}}}
-function zoom(k){var l=Math.log(k)*.3;ttz=Math.max(0,Math.min(1,ttz+l))}
+function zoom(k){var l=Math.log(k)*.9;ttz=Math.max(0,Math.min(1,ttz+l))}
 function hit(e){if(!window._cv||!cam||!T)return 0;var r=c.getBoundingClientRect(),p=e.changedTouches&&e.changedTouches[0]?e.changedTouches[0]:e,v=new T.Vector3(BX,BY,BZ),w=new T.Vector3().setFromMatrixColumn(cam.matrixWorld,0).multiplyScalar(.25).add(v);v.project(cam);w.project(cam);var cx=(v.x+1)/2*r.width+r.left,cy=(1-v.y)/2*r.height+r.top,rr=Math.max(70,Math.hypot((w.x-v.x)/2*r.width,(w.y-v.y)/2*r.height)*1.3);return Math.hypot(p.clientX-cx,p.clientY-cy)<rr}
 function bpx(){var r=c.getBoundingClientRect(),v=new T.Vector3(BX,BY,BZ),w=new T.Vector3().setFromMatrixColumn(cam.matrixWorld,0).multiplyScalar(.25).add(v);v.project(cam);w.project(cam);return Math.hypot((w.x-v.x)/2*r.width,(w.y-v.y)/2*r.height)}
 document.addEventListener('pointerdown',function(e){
@@ -357,7 +357,7 @@ document.addEventListener('pointerup',function(e){if(ft&&e.pointerId===ft.id){va
 document.addEventListener('wheel',function(e){if(!window._cv)return;var r=gc.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;e.preventDefault();if(hit(e))zoom(e.deltaY>0?1.12:.89);else fz=Math.max(.25,Math.min(1.4,fz*(e.deltaY>0?1.1:.9)))},{passive:false});
 function pdist(e){var a=e.touches[0],b=e.touches[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
 document.addEventListener('touchstart',function(e){if(!window._cv)return;if(e.touches.length===2){pd=pdist(e);if(e.cancelable)e.preventDefault();return}if(hit(e.touches[0]?{changedTouches:e.touches}:e)&&e.cancelable)e.preventDefault()},{passive:false});
-document.addEventListener('touchmove',function(e){if(!window._cv)return;if(e.touches.length===2){if(e.cancelable)e.preventDefault();return}if(dg&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',function(e){if(!window._cv)return;if(e.touches.length===2){if(e.cancelable)e.preventDefault();var d3=pdist(e),a3=e.touches[0],b3=e.touches[1];if(pd&&d3&&!pp&&(hit(a3)||hit(b3)||hit({clientX:(a3.clientX+b3.clientX)/2,clientY:(a3.clientY+b3.clientY)/2})))zoom(pd/d3);pd=d3;return}if(dg&&e.cancelable)e.preventDefault()},{passive:false});
 document.addEventListener('touchend',function(){pd=0},{passive:true});
 var thr=document.getElementById('th'),cb=document.createElement('span');
 cb.style.cssText='display:inline-block;width:20px;height:20px;border:1px solid #c97a2a;border-radius:50%;box-sizing:border-box;vertical-align:middle;margin:0 0 0 18px;opacity:.75;cursor:pointer;touch-action:manipulation';
