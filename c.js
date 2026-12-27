@@ -196,7 +196,7 @@ if(!dn)return;var d=dn;dn=null;
 if(Date.now()-d.t>260||Math.hypot(e.clientX-d.x,e.clientY-d.y)>12)return;
 var r=gc.getBoundingClientRect();
 if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
-if(window._cv&&hit(e))tgt=tgt<.9?3.4:.7;
+if(window._cv&&hit(e)){if(tgt>.9)tgt=.7;else ttz=ttz>.5?.06:1}
 },true);
 document.addEventListener('wheel',function(e){if(!window._cv)return;var r=gc.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;e.preventDefault();zoom(e.deltaY>0?1.12:.89)},{passive:false});
 function pdist(e){var a=e.touches[0],b=e.touches[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
