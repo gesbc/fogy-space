@@ -78,6 +78,14 @@ function plane(w,h,m,x,y,z,rx,ry){var p=new T.Mesh(new T.PlaneGeometry(w,h),m);p
 function rrs(w,h,r){var s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
 function ext(w,h,r,d,bv){var gm=new T.ExtrudeGeometry(rrs(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:5,curveSegments:10});gm.translate(0,0,-d/2);return gm}
 function rdot(){var k=mk(64,64),x=k.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,30);g.addColorStop(0,'#fff');g.addColorStop(.7,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new T.CanvasTexture(k)}
+function carpet(){var sz=1024,k=mk(sz,sz),x=k.getContext('2d'),i,j,id,d;x.fillStyle='#f3f4f7';x.fillRect(0,0,sz,sz);
+x.strokeStyle='rgba(150,162,190,.55)';x.lineWidth=2.5;x.fillStyle='rgba(150,162,190,.22)';
+for(i=0;i<8;i++)for(j=0;j<8;j++){var cx=i*128+64,cy=j*128+64,o=(i+j)%2;x.save();x.translate(cx,cy);
+if(o){x.beginPath();x.moveTo(0,-34);x.lineTo(24,26);x.lineTo(0,12);x.lineTo(-24,26);x.closePath();x.fill();x.stroke()}
+else{x.beginPath();for(var q=0;q<5;q++){var a=-1.5708+q*1.2566,b=a+.6283;x.lineTo(Math.cos(a)*26,Math.sin(a)*26);x.lineTo(Math.cos(b)*11,Math.sin(b)*11)}x.closePath();x.stroke()}
+x.restore();x.strokeStyle='rgba(150,162,190,.3)';x.lineWidth=1.4;x.strokeRect(i*128+6,j*128+6,116,116);x.strokeStyle='rgba(150,162,190,.55)';x.lineWidth=2.5}
+for(i=0;i<sz;i+=3){x.fillStyle='rgba(120,130,150,.07)';x.fillRect(0,i,sz,1)}for(i=0;i<sz;i+=3){x.fillStyle='rgba(120,130,150,.05)';x.fillRect(i,0,1,sz)}
+id=x.getImageData(0,0,sz,sz);d=id.data;for(i=0;i<d.length;i+=4){var v=(R()-.5)*26;d[i]+=v;d[i+1]+=v;d[i+2]+=v}x.putImageData(id,0,0);return tex(k,1)}
 function build(){
 rn=new T.WebGLRenderer({alpha:true,antialias:true});
 rn.setClearColor(0x000000,0);rn.outputEncoding=T.sRGBEncoding;rn.toneMapping=T.ACESFilmicToneMapping;rn.toneMappingExposure=1.25;
@@ -85,8 +93,8 @@ cv=rn.domElement;cv.style.cssText='display:block;width:100%;height:100%;pointer-
 sc=new T.Scene();sc.environment=env();
 cam=new T.PerspectiveCamera(64,448/512,.03,60);
 var H=3.4,P=[[-4.2,4],[-4.2,-4],[-2.8,-8],[2.8,-8],[4.2,-4],[4.2,4]];
-var wm=new T.MeshStandardMaterial({map:marble(1024,0),roughness:.3,metalness:0,envMapIntensity:.7,side:T.DoubleSide});
-var fm=new T.MeshStandardMaterial({map:marble(1024,1),roughness:.07,metalness:.08,envMapIntensity:1.1,side:T.DoubleSide});
+var cpt=carpet(),wm=new T.MeshStandardMaterial({map:cpt,roughness:.96,metalness:0,envMapIntensity:.12,side:T.DoubleSide});
+var fm=new T.MeshStandardMaterial({map:cpt,roughness:.97,metalness:0,envMapIntensity:.1,side:T.DoubleSide});
 var cm=new T.MeshStandardMaterial({color:0xf4f5f8,roughness:.22,metalness:.15,envMapIntensity:1});
 var ch=new T.MeshStandardMaterial({color:0xdfe3ea,metalness:1,roughness:.12,envMapIntensity:1.3});
 var qq=quilt();
