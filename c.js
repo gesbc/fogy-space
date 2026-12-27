@@ -180,7 +180,6 @@ var ce=Math.cos(el);
 cam.position.set(BX+Math.sin(ang)*ce*dist,BY+Math.sin(el)*dist,BZ+Math.cos(ang)*ce*dist);
 cam.lookAt(BX,BY,BZ);disc.lookAt(cam.position);
 rn.render(sc,cam);
-if(ov){var rb=c.getBoundingClientRect(),pv=new T.Vector3(BX,BY,BZ).project(cam),rq=bpx()*1.3;ov.style.left=((pv.x+1)/2*rb.width-rq)+'px';ov.style.top=((1-pv.y)/2*rb.height-rq)+'px';ov.style.width=ov.style.height=(rq*2)+'px'}
 }
 function loadT(cb){
 if(T){cb();return}
@@ -237,11 +236,8 @@ if(thr&&thr.parentNode)thr.after(cb);else f.after(cb);
 cb.onclick=function(e){e.stopPropagation();tog()};
 var ov=null;
 function tog(){
-if(window._cv){window._cv=0;c.style.touchAction='';if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);if(ov&&ov.parentNode)ov.parentNode.removeChild(ov);pf=null;return}
+if(window._cv){window._cv=0;c.style.touchAction='';if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);pf=null;return}
 window._cv=1;c.style.touchAction='none';
-if(!ov){ov=document.createElement('div');ov.style.cssText='position:absolute;touch-action:none;border-radius:50%;z-index:6;background:transparent;-webkit-tap-highlight-color:transparent'}
-if(getComputedStyle(c).position==='static')c.style.position='relative';
-c.appendChild(ov);
 loadT(function(){
 if(!window._cv)return;
 try{if(!built){build();built=1}c.appendChild(cv);if(!run){run=1;lw=0;frame()}}
