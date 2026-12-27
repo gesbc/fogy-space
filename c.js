@@ -245,7 +245,7 @@ var ar=[];m.traverse(function(o){if(o.isBone){var nn2=o.name||'';if(/arm/i.test(
 var hp=null;if(th.length>=2){var V=T.Vector3,Q=T.Quaternion;m.updateMatrixWorld(true);var aim=function(b,d){var c=null,i;for(i=0;i<b.children.length;i++)if(b.children[i].isBone){c=b.children[i];break}if(!c||!b.parent)return;m.updateMatrixWorld(true);var p0=new V(),p1=new V(),bq=new Q(),pq=new Q();b.getWorldPosition(p0);c.getWorldPosition(p1);var cur=p1.sub(p0).normalize(),dq=new Q().setFromUnitVectors(cur,new V(d[0],d[1],d[2]).normalize());b.getWorldQuaternion(bq);b.parent.getWorldQuaternion(pq);b.quaternion.copy(pq.invert().multiply(dq.multiply(bq)));b.updateMatrixWorld(true)};th.forEach(function(b){aim(b,[0,0,1])});sn.forEach(function(b){aim(b,[0,-1,0])});m.traverse(function(o){if(o.isBone&&/foot/i.test(o.name||'')&&!/toe/i.test(o.name||''))aim(o,[0,-.35,1])});m.updateMatrixWorld(true);hp=new V();th[0].getWorldPosition(hp);var h2=new V();th[1].getWorldPosition(h2);hp.add(h2).multiplyScalar(.5)}
 else{rn.localClippingEnabled=true;m.traverse(function(o){if(o.isMesh&&o.material){var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(x){x.clippingPlanes=[pl]})}})}
 P.add(m);P.rotation.y=Math.PI;P.position.set(hp?hp.x:0,hp?.64-hp.y:-.23,hp?.02+hp.z:-.02);SE[2].add(P);
-var sq=[];m.traverse(function(o){if(o.isBone)sq.push([o,o.quaternion.clone()])});window._fg={P:P,m:m,sv:sv,sq:sq,sp:P.position.clone(),pl:pl,hp:hp,seated:1,x:0,z:0,tx:0,tz:0,th:th,ar:ar,ph:0,amp:0,jx:0,jy:0,posed:0};
+var sq=[];m.traverse(function(o){if(o.isBone)sq.push([o,o.quaternion.clone()])});window._fg={P:P,m:m,sv:sv,sq:sq,sp:P.position.clone(),pl:pl,hp:hp,seated:1,x:0,z:0,tx:0,tz:0,th:th,sn:sn,ar:ar,ph:0,amp:0,jx:0,jy:0,posed:0};
 }catch(e){}
 });
 }
@@ -284,10 +284,14 @@ var cr=F.P.rotation.y,ta=F.ry===undefined?cr:F.ry,da=(ta-cr+Math.PI*3)%(Math.PI*
 function sdg(b){return /left|[_.]l$|[_.]l[_.]/i.test(b.name||'')?1:-1}
 function fgRest(F,b){var j;for(j=0;j<F.sv.length;j++)if(F.sv[j][0]===b){b.quaternion.copy(F.sv[j][1]);return}}
 function fgPose(F,b,ax,ang){fgRest(F,b);if(!b.parent)return;var pq=new T.Quaternion();b.parent.getWorldQuaternion(pq);var dq=new T.Quaternion().setFromAxisAngle(ax,ang),r=b.quaternion.clone();b.quaternion.copy(pq.clone().invert().multiply(dq).multiply(pq).multiply(r))}
-function fgWalk(F,mv){F.amp+=((mv?1:0)-F.amp)*.2;var dd=F.lx===undefined?0:Math.min(.05,Math.hypot(F.x-F.lx,F.z-F.lz));F.lx=F.x;F.lz=F.z;if(mv)F.ph+=dd*5.8;var s=Math.sin(F.ph)*F.amp;
+function fgWalk(F,mv){F.amp+=((mv?1:0)-F.amp)*.2;var dd=F.lx===undefined?0:Math.min(.05,Math.hypot(F.x-F.lx,F.z-F.lz));F.lx=F.x;F.lz=F.z;
+if(!F.L&&F.th[0]){F.P.updateMatrixWorld(true);var hv=new T.Vector3();F.th[0].getWorldPosition(hv);F.L=Math.max(.5,hv.y-F.P.position.y)}
+var A=.32,L=F.L||.85;if(mv)F.ph+=dd*Math.PI/(2*L*Math.sin(A));var s=Math.sin(F.ph)*F.amp;
 if(F.amp>.03){F.P.updateMatrixWorld(true);var ax=new T.Vector3(1,0,0).applyQuaternion(F.P.getWorldQuaternion(new T.Quaternion()));
-F.th.forEach(function(b){fgPose(F,b,ax,s*.32*sdg(b))});F.ar.forEach(function(b){fgPose(F,b,ax,-s*.3*sdg(b))});F.posed=1}
-else if(F.posed){F.th.concat(F.ar).forEach(function(b){fgRest(F,b)});F.posed=0}}
+F.th.forEach(function(b){fgPose(F,b,ax,s*A*sdg(b))});
+(F.sn||[]).forEach(function(b){var k=Math.max(0,-Math.cos(F.ph)*sdg(b))*.7*F.amp;fgPose(F,b,ax,k)});
+F.ar.forEach(function(b){fgPose(F,b,ax,-s*.3*sdg(b))});F.posed=1}
+else if(F.posed){F.th.concat(F.ar).concat(F.sn||[]).forEach(function(b){fgRest(F,b)});F.posed=0}}
 function fgRay(e){var r=c.getBoundingClientRect(),rc=new T.Raycaster();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),cam);return rc}
 function fgHit(e){var F=window._fg;if(!F||!cam||!T||dd0)return 0;var rc=fgRay(e),b=new T.Vector3(),i,ys=[.3,.7,1.1,1.45];if(F.seated)F.P.getWorldPosition(b);else b.set(F.x,0,F.z);for(i=0;i<4;i++){if(rc.ray.distanceToPoint(new T.Vector3(b.x,b.y+ys[i],b.z))<.42)return 1}return 0}
 function fgTap(e){var F=window._fg;if(!F||!cam||!T||dd0)return;
