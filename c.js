@@ -133,10 +133,10 @@ disc=new T.Mesh(new T.CircleGeometry(.2,64),new T.MeshBasicMaterial({map:gt}));d
 var stp=new Float32Array(900),q0;for(q0=0;q0<300;q0++){var u1=R()*6.283,u2=Math.acos(2*R()-1),u3=.05+R()*.15;stp[q0*3]=Math.sin(u2)*Math.cos(u1)*u3;stp[q0*3+1]=Math.cos(u2)*u3;stp[q0*3+2]=Math.sin(u2)*Math.sin(u1)*u3}
 var stg=new T.BufferGeometry();stg.setAttribute('position',new T.BufferAttribute(stp,3));UG.add(new T.Points(stg,new T.PointsMaterial({color:0xffffff,size:.003})));
 US=new T.Mesh(UGg,new T.MeshBasicMaterial({color:0xffc860}));var sgl=new T.Mesh(UGg,new T.MeshBasicMaterial({color:0xff9a2e,transparent:true,opacity:.25,side:T.BackSide,depthWrite:false}));sgl.scale.setScalar(1.7);US.add(sgl);UG.add(US);
-UM=new T.Mesh(new T.ConeGeometry(.5,1.8,10),new T.MeshBasicMaterial({color:0x39ff6a,depthTest:false,transparent:true}));UM.renderOrder=10;UG.add(UM);
+UM=new T.Mesh(new T.ConeGeometry(.5,1.8,10),new T.MeshBasicMaterial({color:0xff8a1e,depthTest:false,transparent:true,visible:false}));UM.renderOrder=10;UG.add(UM);
 UB=new T.Mesh(UGg,new T.MeshBasicMaterial({color:0x5ec8ff,transparent:true,opacity:.3,depthWrite:false,depthTest:false}));UB.renderOrder=9;UG.add(UB);
 var ueg=new T.BufferGeometry();ueg.setAttribute('position',new T.BufferAttribute(new Float32Array(600),3));UE=new T.Points(ueg,new T.PointsMaterial({color:0xff3b3b,size:6,sizeAttenuation:false,depthTest:false,transparent:true}));UE.renderOrder=8;UE.frustumCulled=false;UG.add(UE);
-var sg1=new T.BufferGeometry();sg1.setAttribute('position',new T.BufferAttribute(new Float32Array(3),3));US2=new T.Points(sg1,new T.PointsMaterial({color:0x39ff6a,size:14,sizeAttenuation:false,depthTest:false,transparent:true}));US2.renderOrder=11;US2.frustumCulled=false;UG.add(US2);
+var sg1=new T.BufferGeometry();sg1.setAttribute('position',new T.BufferAttribute(new Float32Array(3),3));US2=new T.Points(sg1,new T.PointsMaterial({color:0xff8a1e,size:5,sizeAttenuation:false,depthTest:false,transparent:true}));US2.renderOrder=11;US2.frustumCulled=false;UG.add(US2);
 var glass=new T.Mesh(new T.SphereGeometry(.25,64,48),new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.12,roughness:0,metalness:0,clearcoat:1,clearcoatRoughness:0,envMapIntensity:3,depthWrite:false}));glass.position.set(BX,BY,BZ);sc.add(glass);
 var ped=new T.Mesh(new T.CylinderGeometry(.3,.42,.12,48),ch);ped.position.set(BX,.06,BZ);sc.add(ped);
 var stem=new T.Mesh(new T.CylinderGeometry(.06,.11,.72,32),ch);stem.position.set(BX,.48,BZ);sc.add(stem);
