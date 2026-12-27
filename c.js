@@ -201,7 +201,7 @@ if(T){cb();return}
 q.push(cb);if(loading)return;loading=1;
 var s=document.createElement('script');
 s.src='https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';
-s.onload=function(){T=window.THREE;var go=function(){var a=q;q=[];a.forEach(function(h){h()})},s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/three@0.149.0/examples/js/loaders/GLTFLoader.js';s2.onload=go;s2.onerror=go;document.head.appendChild(s2)};
+s.onload=function(){T=window.THREE;var go=function(){var a=q;q=[];a.forEach(function(h){h()})},s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js';s2.onload=go;s2.onerror=go;document.head.appendChild(s2)};
 s.onerror=function(){loading=0;q=[];window._cv=0};
 document.head.appendChild(s);
 }
