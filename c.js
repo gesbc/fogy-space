@@ -252,8 +252,8 @@ cb.style.cssText='display:inline-block;width:20px;height:20px;border:1px solid #
 if(thr&&thr.parentNode)thr.after(cb);else f.after(cb);
 cb.onclick=function(e){e.stopPropagation();tog()};
 var lb=document.createElement('span');
-lb.style.cssText='display:inline-block;width:30px;height:30px;border:2px solid #ff4d4d;border-radius:50%;box-sizing:border-box;vertical-align:middle;margin:0 0 0 14px;opacity:.85;cursor:pointer;touch-action:none;box-shadow:0 0 8px #ff4d4d;background:radial-gradient(#ff4d4d 3px,#0000 4px)';
-cb.after(lb);
+lb.style.cssText='display:inline-block;width:30px;height:30px;border:2px solid #ff4d4d;border-radius:50%;box-sizing:border-box;vertical-align:middle;margin:10px 0 0 18px;opacity:.85;cursor:pointer;touch-action:none;box-shadow:0 0 8px #ff4d4d;background:radial-gradient(#ff4d4d 3px,#0000 4px)';
+cb.after(lb);cb.after(document.createElement('br'));
 lb.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();try{lb.setPointerCapture(e.pointerId)}catch(x){}if(window._fl)window._fl(1)});
 ['pointerup','pointercancel','pointerleave'].forEach(function(n){lb.addEventListener(n,function(e){e.stopPropagation();if(window._fl)window._fl(0)})});
 var ov=null;
