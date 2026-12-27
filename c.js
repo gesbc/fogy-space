@@ -230,8 +230,8 @@ tz+=(ttz-tz)*.18;window._ob=30;uz=1-tz;UG.visible=true;disc.visible=false;if(win
 if(!dd0)SE.forEach(function(G){G.rotation.x=vy*.006+sy*.004;G.rotation.z=tl*.014+vx*.004+sx*.004;G.position.y=Math.abs(sy)*.01});
 dist+=(tgt-dist)*.12;
 var ce=Math.cos(el);
-cam.position.set(BX+Math.sin(ang)*ce*dist,BY+Math.sin(el)*dist,BZ+Math.cos(ang)*ce*dist);
-cam.lookAt(BX,BY,BZ);cam.rotateOnWorldAxis(new T.Vector3(0,1,0),lyaw);cam.rotateX(lpit);cam.fov=64*fz;cam.updateProjectionMatrix();disc.lookAt(cam.position);
+cam.position.set(BX+Math.sin(ang)*ce*dist,BY+Math.sin(el)*dist,BZ+Math.cos(ang)*ce*dist);var F9=window._fg,tp9=F9&&!F9.seated&&!dd0?1:0,lx9=BX,ly9=BY,lz9=BZ;if(F9){F9.tv=(F9.tv||0)+(tp9-(F9.tv||0))*.1;var tv9=F9.tv;if(tv9>.001){var ox9=F9.x-BX,oz9=F9.z-BZ,ol9=Math.hypot(ox9,oz9);if(ol9<.3){ox9=0;oz9=1;ol9=1}var px9=Math.max(-3.9,Math.min(3.9,F9.x+ox9/ol9*2.4)),pz9=Math.max(-7.4,Math.min(3.8,F9.z+oz9/ol9*2.4));cam.position.x+=(px9-cam.position.x)*tv9;cam.position.y+=(1.7-cam.position.y)*tv9;cam.position.z+=(pz9-cam.position.z)*tv9;lx9+=(F9.x-BX)*tv9;ly9+=(.9-BY)*tv9;lz9+=(F9.z-BZ)*tv9}}
+cam.lookAt(lx9,ly9,lz9);cam.rotateOnWorldAxis(new T.Vector3(0,1,0),lyaw);cam.rotateX(lpit);cam.fov=64*fz;cam.updateProjectionMatrix();disc.lookAt(cam.position);
 rn.render(sc,cam);
 }
 function sit(){
@@ -296,8 +296,8 @@ function fgClip(F,on){F.m.traverse(function(o){if(o.isMesh&&o.material){(Array.i
 function fgStand(){var F=window._fg;if(!F||!F.seated)return;var s2=SE[2].position;F.x=BX+(s2.x-BX)*.7;F.z=BZ+(s2.z-BZ)*.7;F.tx=F.x;F.tz=F.z;F.sv.forEach(function(a){a[0].quaternion.copy(a[1])});fgClip(F,0);sc.add(F.P);F.P.position.set(F.x,0,F.z);F.ry=Math.atan2(BX-F.x,BZ-F.z);F.P.rotation.y=F.ry;F.m.updateMatrixWorld(true);F.ph=0;F.amp=0;F.posed=0;F.jx=0;F.jy=0;F.seated=0}
 function fgSit(){var F=window._fg;if(!F||F.seated)return;SE[2].add(F.P);F.sq.forEach(function(a){a[0].quaternion.copy(a[1])});F.P.position.copy(F.sp);F.P.rotation.set(0,Math.PI,0);if(!F.hp)fgClip(F,1);F.m.updateMatrixWorld(true);F.posed=0;F.amp=0;F.seated=1}
 function fgStep(){var F=window._fg;if(!F||F.seated||dd0)return;if((window._gs||0)>=1){fgSit();return}
-var mv=0;if(F.jx||F.jy){var cd=new T.Vector3();cam.getWorldDirection(cd);cd.y=0;if(cd.length()<1e-4)cd.set(0,0,-1);cd.normalize();var cr2=new T.Vector3(-cd.z,0,cd.x),mx=cd.x*(-F.jy)+cr2.x*F.jx,mz=cd.z*(-F.jy)+cr2.z*F.jx;F.x+=mx*.014;F.z+=mz*.014;F.tx=F.x;F.tz=F.z;F.ry=Math.atan2(mx,mz);mv=1}
-var dx=F.tx-F.x,dz=F.tz-F.z,d=Math.hypot(dx,dz);if(!mv&&d>.04){var st=Math.min(d,.012);F.x+=dx/d*st;F.z+=dz/d*st;F.ry=Math.atan2(dx,dz);mv=1}
+var mv=0;if(F.jx||F.jy){var cd=new T.Vector3();cam.getWorldDirection(cd);cd.y=0;if(cd.length()<1e-4)cd.set(0,0,-1);cd.normalize();var cr2=new T.Vector3(-cd.z,0,cd.x),mx=cd.x*(-F.jy)+cr2.x*F.jx,mz=cd.z*(-F.jy)+cr2.z*F.jx;F.x+=mx*.014;F.z+=mz*.014;F.tx=F.x;F.tz=F.z;F.sitGo=0;F.ry=Math.atan2(mx,mz);mv=1}
+var dx=F.tx-F.x,dz=F.tz-F.z,d=Math.hypot(dx,dz);if(F.sitGo&&d<.1){F.sitGo=0;fgSit();return}if(!mv&&d>.04){var st=Math.min(d,F.sitGo?.018:.012);F.x+=dx/d*st;F.z+=dz/d*st;F.ry=Math.atan2(dx,dz);mv=1}
 var bx=F.x-BX,bz=F.z-BZ,bd=Math.hypot(bx,bz);if(bd<.55&&bd>1e-6){F.x=BX+bx/bd*.55;F.z=BZ+bz/bd*.55}
 var xl=3.9;if(F.z<-4)xl=3.9-(-4-F.z)*.35;if(F.x>xl)F.x=xl;if(F.x<-xl)F.x=-xl;if(F.z>3.5)F.z=3.5;if(F.z<-7.5)F.z=-7.5;
 var cr=F.P.rotation.y,ta=F.ry===undefined?cr:F.ry,da=(ta-cr+Math.PI*3)%(Math.PI*2)-Math.PI;F.P.rotation.y=cr+da*.2;F.P.position.set(F.x,mv?Math.abs(Math.sin(F.ph))*.03:0,F.z);fgWalk(F,mv)}
@@ -315,7 +315,7 @@ else if(F.posed){F.th.concat(F.ar).concat(F.sn||[]).forEach(function(b){fgRest(F
 function fgRay(e){var r=c.getBoundingClientRect(),rc=new T.Raycaster();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),cam);return rc}
 function fgHit(e){var F=window._fg;if(!F||!cam||!T||dd0)return 0;var rc=fgRay(e),b=new T.Vector3(),i,ys=[.3,.7,1.1,1.45];if(F.seated)F.P.getWorldPosition(b);else b.set(F.x,0,F.z);for(i=0;i<4;i++){if(rc.ray.distanceToPoint(new T.Vector3(b.x,b.y+ys[i],b.z))<.42)return 1}return 0}
 function fgTap(e){var F=window._fg;if(!F||!cam||!T||dd0)return;
-if(fgHit(e)){if(F.seated){if((window._gs||0)<1)fgStand()}else fgSit();return}
+if(fgHit(e)){if(F.seated){if((window._gs||0)<1)fgStand()}else{var s9=SE[2].position;F.tx=s9.x;F.tz=s9.z;F.sitGo=1}return}
 if(!F.seated){var pt=new T.Vector3();if(fgRay(e).ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),pt)){F.tx=pt.x;F.tz=pt.z}}}
 function zoom(k){var l=Math.log(k)*.9;ttz=Math.max(0,Math.min(1,ttz+l))}
 function hit(e){if(!window._cv||!cam||!T)return 0;var r=c.getBoundingClientRect(),p=e.changedTouches&&e.changedTouches[0]?e.changedTouches[0]:e,v=new T.Vector3(BX,BY,BZ),w=new T.Vector3().setFromMatrixColumn(cam.matrixWorld,0).multiplyScalar(.25).add(v);v.project(cam);w.project(cam);var cx=(v.x+1)/2*r.width+r.left,cy=(1-v.y)/2*r.height+r.top,rr=Math.max(70,Math.hypot((w.x-v.x)/2*r.width,(w.y-v.y)/2*r.height)*1.3);return Math.hypot(p.clientX-cx,p.clientY-cy)<rr}
