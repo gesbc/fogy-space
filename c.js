@@ -270,7 +270,7 @@ tz+=(ttz-tz)*.18;window._ob=30;uz=1-tz;UG.visible=true;disc.visible=false;if(win
 if(!dd0)SE.forEach(function(G){G.rotation.x=vy*.006+sy*.004;G.rotation.z=tl*.014+vx*.004+sx*.004;G.position.y=Math.abs(sy)*.01});
 dist+=(tgt-dist)*.12;
 var ce=Math.cos(el);
-cam.position.set(BX+Math.sin(ang)*ce*dist,BY+Math.sin(el)*dist,BZ+Math.cos(ang)*ce*dist);var F9=window._fg,tp9=F9&&!F9.seated&&!dd0?1:0,lx9=BX,ly9=BY,lz9=BZ;if(F9){F9.tv=(F9.tv||0)+(tp9-(F9.tv||0))*.1;var tv9=F9.tv;if(tv9>.001){var ox9=F9.x-BX,oz9=F9.z-BZ,ol9=Math.hypot(ox9,oz9);if(ol9<.3){ox9=0;oz9=1;ol9=1}var px9=Math.max(-3.9,Math.min(3.9,F9.x+ox9/ol9*2.4)),pz9=Math.max(-7.4,Math.min(3.8,F9.z+oz9/ol9*2.4));cam.position.x+=(px9-cam.position.x)*tv9;cam.position.y+=(1.7-cam.position.y)*tv9;cam.position.z+=(pz9-cam.position.z)*tv9;lx9+=(F9.x-BX)*tv9;ly9+=(.9-BY)*tv9;lz9+=(F9.z-BZ)*tv9}}
+cam.position.set(BX+Math.sin(ang)*ce*dist,BY+Math.sin(el)*dist,BZ+Math.cos(ang)*ce*dist);var F9=window._fg,tp9=F9&&!F9.seated&&!dd0?1:0,lx9=BX,ly9=BY,lz9=BZ;if(F9){F9.tv=(F9.tv||0)+(tp9-(F9.tv||0))*.1;var tv9=F9.tv;if(tv9>.001){var ox9=F9.x-BX,oz9=F9.z-BZ,ol9=Math.hypot(ox9,oz9);if(ol9<.3){ox9=0;oz9=1;ol9=1}var dx9=F9.x+ox9/ol9*2.4,dz9=F9.z+oz9/ol9*2.4,xl9=3.7;if(dz9<-4)xl9=3.7-(-4-dz9)*.35;var wo9=(Math.abs(dx9)>xl9||dz9>3.6||dz9<-7.4)?1:0;F9.ov=(F9.ov||0)+(wo9-(F9.ov||0))*.12;var o9=F9.ov,px9=dx9+(F9.x-dx9)*o9,py9=1.7+(3-1.7)*o9,pz9=dz9+(F9.z+.45-dz9)*o9;cam.position.x+=(px9-cam.position.x)*tv9;cam.position.y+=(py9-cam.position.y)*tv9;cam.position.z+=(pz9-cam.position.z)*tv9;lx9+=(F9.x-BX)*tv9;ly9+=(.9-BY)*tv9;lz9+=(F9.z-BZ)*tv9}}
 cam.lookAt(lx9,ly9,lz9);cam.rotateOnWorldAxis(new T.Vector3(0,1,0),lyaw);cam.rotateX(lpit);cam.fov=64*fz;cam.updateProjectionMatrix();disc.lookAt(cam.position);
 rn.render(sc,cam);
 }
