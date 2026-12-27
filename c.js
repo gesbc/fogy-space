@@ -181,12 +181,27 @@ cam.position.set(BX+Math.sin(ang)*ce*dist,BY+Math.sin(el)*dist,BZ+Math.cos(ang)*
 cam.lookAt(BX,BY,BZ);disc.lookAt(cam.position);
 rn.render(sc,cam);
 }
+function sit(){
+if(!T.GLTFLoader||!SE[0])return;
+new T.GLTFLoader().load('https://raw.githubusercontent.com/gesbc/fogy-model/main/d0f188fc-9403-4695-8550-cb24fffdc698.glb',function(g){
+try{
+var m=g.scene,bx=new T.Box3().setFromObject(m),h=bx.max.y-bx.min.y||1,k=1.7/h,P=new T.Group(),th=[],sn=[],pl=new T.Plane(new T.Vector3(0,1,0),-.6);
+m.scale.setScalar(k);m.position.y=-bx.min.y*k;
+m.traverse(function(o){
+if(o.isBone){var n=o.name||'';if(/upleg|thigh|up_leg/i.test(n))th.push(o);else if(/calf|shin|lowleg|leg/i.test(n)&&!/upleg|thigh|up_leg/i.test(n))sn.push(o)}
+});
+if(th.length>=2){th.forEach(function(o){o.rotation.x-=1.5});sn.forEach(function(o){o.rotation.x+=1.5})}
+else{rn.localClippingEnabled=true;m.traverse(function(o){if(o.isMesh&&o.material){var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(x){x.clippingPlanes=[pl]})}})}
+P.add(m);P.rotation.y=Math.PI;P.position.set(0,-.23,-.02);SE[0].add(P);
+}catch(e){}
+});
+}
 function loadT(cb){
 if(T){cb();return}
 q.push(cb);if(loading)return;loading=1;
 var s=document.createElement('script');
 s.src='https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';
-s.onload=function(){T=window.THREE;var a=q;q=[];a.forEach(function(h){h()})};
+s.onload=function(){T=window.THREE;var go=function(){var a=q;q=[];a.forEach(function(h){h()})},s2=document.createElement('script');s2.src='https://cdn.jsdelivr.net/npm/three@0.149.0/examples/js/loaders/GLTFLoader.js';s2.onload=go;s2.onerror=go;document.head.appendChild(s2)};
 s.onerror=function(){loading=0;q=[];window._cv=0};
 document.head.appendChild(s);
 }
@@ -240,7 +255,7 @@ if(window._cv){window._cv=0;c.style.touchAction='';if(cv&&cv.parentNode)cv.paren
 window._cv=1;c.style.touchAction='none';
 loadT(function(){
 if(!window._cv)return;
-try{if(!built){build();built=1}c.appendChild(cv);if(!run){run=1;lw=0;frame()}}
+try{if(!built){build();built=1;sit()}c.appendChild(cv);if(!run){run=1;lw=0;frame()}}
 catch(e){window._cv=0;try{c.innerHTML=''}catch(x){}}
 });
 }
