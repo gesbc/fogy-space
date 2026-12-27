@@ -86,6 +86,18 @@ else{x.beginPath();for(var q=0;q<5;q++){var a=-1.5708+q*1.2566,b=a+.6283;x.lineT
 x.restore();x.strokeStyle='rgba(150,162,190,.3)';x.lineWidth=1.4;x.strokeRect(i*128+6,j*128+6,116,116);x.strokeStyle='rgba(150,162,190,.55)';x.lineWidth=2.5}
 for(i=0;i<sz;i+=3){x.fillStyle='rgba(120,130,150,.07)';x.fillRect(0,i,sz,1)}for(i=0;i<sz;i+=3){x.fillStyle='rgba(120,130,150,.05)';x.fillRect(i,0,1,sz)}
 id=x.getImageData(0,0,sz,sz);d=id.data;for(i=0;i<d.length;i+=4){var v=(R()-.5)*26;d[i]+=v;d[i+1]+=v;d[i+2]+=v}x.putImageData(id,0,0);return tex(k,1)}
+function carpet2(){var sz=1024,c=mk(sz,sz),x=c.getContext('2d'),b=mk(sz,sz),y=b.getContext('2d'),i,j,k,id,d,ib,db,v,a,l,px,py;
+x.fillStyle='#eceef2';x.fillRect(0,0,sz,sz);y.fillStyle='#808080';y.fillRect(0,0,sz,sz);
+for(i=0;i<8;i++)for(j=0;j<8;j++){var X=i*128,Y=j*128,cx=X+64,cy=Y+64,o=(i+j)%2;
+x.fillStyle=o?'rgba(176,188,212,.4)':'rgba(200,208,226,.32)';x.fillRect(X+8,Y+8,112,112);y.fillStyle=o?'#9c9c9c':'#8a8a8a';y.fillRect(X+8,Y+8,112,112);
+x.strokeStyle='rgba(120,134,164,.65)';x.lineWidth=2.4;x.strokeRect(X+8,Y+8,112,112);y.strokeStyle='#262626';y.lineWidth=4;y.strokeRect(X+6,Y+6,116,116);
+x.fillStyle='rgba(108,124,160,.75)';y.fillStyle='#d4d4d4';x.strokeStyle='rgba(108,124,160,.7)';y.strokeStyle='#d4d4d4';
+if(o){[x,y].forEach(function(t){t.beginPath();t.moveTo(cx,cy-36);t.lineTo(cx+28,cy+32);t.lineTo(cx,cy+15);t.lineTo(cx-28,cy+32);t.closePath();t.fill()})}
+else{[x,y].forEach(function(t){t.lineWidth=5;t.beginPath();t.arc(cx,cy,31,0,6.283);t.stroke();t.beginPath();t.arc(cx,cy,9,0,6.283);t.fill()})}}
+for(k=0;k<14000;k++){px=R()*sz;py=R()*sz;a=R()*6.283;l=3+R()*5;x.strokeStyle='rgba('+(R()<.5?'255,255,255':'110,120,145')+','+(.05+R()*.1)+')';x.lineWidth=1;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke();y.strokeStyle=R()<.5?'rgba(255,255,255,.18)':'rgba(0,0,0,.2)';y.lineWidth=1.2;y.beginPath();y.moveTo(px,py);y.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);y.stroke()}
+id=x.getImageData(0,0,sz,sz);d=id.data;for(k=0;k<d.length;k+=4){v=(R()-.5)*20;d[k]+=v;d[k+1]+=v;d[k+2]+=v}x.putImageData(id,0,0);
+ib=y.getImageData(0,0,sz,sz);db=ib.data;for(k=0;k<db.length;k+=4){v=(R()-.5)*60;db[k]+=v;db[k+1]+=v;db[k+2]+=v}y.putImageData(ib,0,0);
+return[tex(c,1),tex(b,0)]}
 function build(){
 rn=new T.WebGLRenderer({alpha:true,antialias:true});
 rn.setClearColor(0x000000,0);rn.outputEncoding=T.sRGBEncoding;rn.toneMapping=T.ACESFilmicToneMapping;rn.toneMappingExposure=1.25;
@@ -93,8 +105,8 @@ cv=rn.domElement;cv.style.cssText='display:block;width:100%;height:100%;pointer-
 sc=new T.Scene();sc.environment=env();
 cam=new T.PerspectiveCamera(64,448/512,.03,60);
 var H=3.4,P=[[-4.2,4],[-4.2,-4],[-2.8,-8],[2.8,-8],[4.2,-4],[4.2,4]];
-var cpt=carpet(),wm=new T.MeshStandardMaterial({map:cpt,roughness:.96,metalness:0,envMapIntensity:.12,side:T.DoubleSide});
-var fm=new T.MeshStandardMaterial({map:cpt,roughness:.97,metalness:0,envMapIntensity:.1,side:T.DoubleSide});
+var cp2=carpet2(),cpm=function(r){return new T.MeshPhysicalMaterial({map:cp2[0],bumpMap:cp2[1],bumpScale:2.6,roughness:r,metalness:0,sheen:1,sheenRoughness:.85,sheenColor:new T.Color(0xffffff),envMapIntensity:.1,side:T.DoubleSide})},wm=cpm(.96);
+var fm=cpm(.97);
 var cm=new T.MeshStandardMaterial({color:0xf4f5f8,roughness:.22,metalness:.15,envMapIntensity:1});
 var ch=new T.MeshStandardMaterial({color:0xdfe3ea,metalness:1,roughness:.12,envMapIntensity:1.3});
 var qq=quilt();
