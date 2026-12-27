@@ -139,6 +139,26 @@ var ped=new T.Mesh(new T.CylinderGeometry(.3,.42,.12,48),ch);ped.position.set(BX
 var stem=new T.Mesh(new T.CylinderGeometry(.06,.11,.72,32),ch);stem.position.set(BX,.48,BZ);sc.add(stem);
 var rim=new T.Mesh(new T.TorusGeometry(.34,.015,16,64),led);rim.rotation.x=Math.PI/2;rim.position.set(BX,.13,BZ);sc.add(rim);
 var bl=new T.PointLight(0x9fdcff,.9,6);bl.position.set(BX,BY+.1,BZ);sc.add(bl);
+function vault(x,z,ry){var G=new T.Group(),m,i,a;
+m=new T.Mesh(new T.TorusGeometry(.95,.07,16,64),ch);G.add(m);
+m=new T.Mesh(new T.CylinderGeometry(.88,.88,.1,48).rotateX(Math.PI/2),ch);m.position.z=.02;G.add(m);
+m=new T.Mesh(new T.CylinderGeometry(.62,.62,.14,48).rotateX(Math.PI/2),cm);m.position.z=.08;G.add(m);
+m=new T.Mesh(new T.TorusGeometry(.66,.014,8,64),led);m.position.z=.16;G.add(m);
+for(i=0;i<12;i++){a=i*Math.PI/6;m=new T.Mesh(new T.CylinderGeometry(.035,.035,.08,10).rotateX(Math.PI/2),ch);m.position.set(Math.cos(a)*.78,Math.sin(a)*.78,.1);G.add(m)}
+for(i=0;i<3;i++){m=new T.Mesh(new T.BoxGeometry(1,.07,.07),ch);m.rotation.z=i*Math.PI/3;m.position.z=.2;G.add(m)}
+m=new T.Mesh(new T.CylinderGeometry(.13,.13,.12,24).rotateX(Math.PI/2),ch);m.position.z=.22;G.add(m);
+G.position.set(x,1.5,z);G.rotation.y=ry;sc.add(G)}
+vault(4.14,1.6,-Math.PI/2);vault(-4.14,1.6,Math.PI/2);
+var pk=mk(256,256),px=pk.getContext('2d'),pg=px.createRadialGradient(128,128,0,128,128,128),pa,pj;
+pg.addColorStop(0,'#e6fbff');pg.addColorStop(.35,'#5ec8ff');pg.addColorStop(.7,'#2a4cff');pg.addColorStop(1,'#050a2a');px.fillStyle=pg;px.fillRect(0,0,256,256);
+px.lineCap='round';
+for(pa=0;pa<5;pa++){px.beginPath();for(pj=0;pj<60;pj++){var rr2=pj*2.1,an=pa*1.2566+pj*.09;if(pj)px.lineTo(128+Math.cos(an)*rr2,128+Math.sin(an)*rr2);else px.moveTo(128,128)}px.strokeStyle='rgba(255,255,255,.55)';px.lineWidth=7;px.stroke()}
+var PG=new T.Group(),pt=new T.Mesh(new T.CircleGeometry(1.1,64),new T.MeshBasicMaterial({map:new T.CanvasTexture(pk),side:T.DoubleSide}));
+PG.add(pt);window._pt=pt;
+var pr=new T.Mesh(new T.TorusGeometry(1.15,.08,16,64),led);PG.add(pr);
+var pr2=new T.Mesh(new T.TorusGeometry(1.27,.035,12,64),ch);PG.add(pr2);
+PG.position.set(0,1.5,3.93);PG.rotation.y=Math.PI;sc.add(PG);
+var plt=new T.PointLight(0x5ec8ff,.8,6);plt.position.set(0,1.5,3.2);sc.add(plt);
 var k;for(k=0;k<6;k++){var aa=k*Math.PI/3+Math.PI/6;seat(BX+Math.sin(aa)*2.3,BZ+Math.cos(aa)*2.3,aa)}
 }
 // the room stays still: only the seats tilt, sway and shake with the ship, and kick when firing
@@ -176,7 +196,7 @@ if(ag<140)amp+=1.2*(1-ag/140);
 sx=(Math.random()-.5)*2*amp;sy=(Math.random()-.5)*2*amp;
 }
 if(sw)ang+=.006;
-tz+=(ttz-tz)*.1;window._ob=30;uz=1-tz;UG.visible=true;disc.visible=false;if(window._U)updU(window._U);gt.needsUpdate=true;
+tz+=(ttz-tz)*.1;window._ob=30;uz=1-tz;UG.visible=true;disc.visible=false;if(window._U)updU(window._U);gt.needsUpdate=true;if(window._pt)window._pt.rotation.z+=.015;
 SE.forEach(function(G){G.rotation.x=vy*.006+sy*.004;G.rotation.z=tl*.014+vx*.004+sx*.004;G.position.y=Math.abs(sy)*.01});
 dist+=(tgt-dist)*.12;
 var ce=Math.cos(el);
