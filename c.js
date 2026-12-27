@@ -195,6 +195,8 @@ function bpx(){var r=c.getBoundingClientRect(),v=new T.Vector3(BX,BY,BZ),w=new T
 document.addEventListener('pointerdown',function(e){
 if(!window._cv||dg||!hit(e))return;
 dg={id:e.pointerId,t:Date.now(),x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,m:0,o:0};
+try{c.setPointerCapture(e.pointerId)}catch(x){}
+e.preventDefault();
 e.stopPropagation();
 },true);
 document.addEventListener('pointermove',function(e){
@@ -226,8 +228,8 @@ cb.style.cssText='display:inline-block;width:20px;height:20px;border:1px solid #
 if(thr&&thr.parentNode)thr.after(cb);else f.after(cb);
 cb.onclick=function(e){e.stopPropagation();tog()};
 function tog(){
-if(window._cv){window._cv=0;if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);pf=null;return}
-window._cv=1;
+if(window._cv){window._cv=0;c.style.touchAction='';if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);pf=null;return}
+window._cv=1;c.style.touchAction='none';
 loadT(function(){
 if(!window._cv)return;
 try{if(!built){build();built=1}c.appendChild(cv);if(!run){run=1;lw=0;frame()}}
