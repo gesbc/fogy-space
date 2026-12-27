@@ -5,7 +5,7 @@ g.textContent=g.textContent
 .replace('var wz=window._wz,bk=30-wz*17,up=9-wz*5;CF=ship.f;','var wz=window._wz,bk=30-wz*17,up=9-wz*5;if(window._cv){bk=-3;up=1}try{window._gs=typeof gSp==\'number\'?gSp:0;window._sh=[ship.bank,ship.f[0],ship.f[1],ship.f[2],ship.u[0],ship.u[1],ship.u[2]]}catch(e){}CF=ship.f;')
 .replace('drawDart(sc,rl);ctx.globalAlpha=1;','window._cv||drawDart(sc,rl);ctx.globalAlpha=1;')
 .replace('(gLand?[]:[[-3,2.2]','(gLand||window._cv?[]:[[-3,2.2]');
-var T,rn,sc,cam,cv,built=0,loading=0,run=0,sw=0,ang=0,vx=0,vy=0,tl=0,pf=null,t0=Date.now(),lw=0,lh=0,q=[],seed=7;
+var SE=[],GT,T,rn,sc,cam,cv,built=0,loading=0,run=0,sw=0,ang=0,vx=0,vy=0,tl=0,pf=null,t0=Date.now(),lw=0,lh=0,q=[],seed=7;
 function R(){seed=seed*16807%2147483647;return(seed-1)/2147483646}
 function mk(w,h){var k=document.createElement('canvas');k.width=w;k.height=h;return k}
 function cl(v,m){return v>m?m:v<-m?-m:v}
@@ -83,7 +83,7 @@ var led=new T.MeshBasicMaterial({color:0x5ec8ff}),wh=new T.MeshBasicMaterial({co
 function wallSeg(a,b,y0,y1){var L=Math.hypot(b[0]-a[0],b[1]-a[1]),gm=new T.PlaneGeometry(L,y1-y0);suv(gm,L/4,(y1-y0)/4);var m=new T.Mesh(gm,wm);m.position.set((a[0]+b[0])/2,(y0+y1)/2,(a[1]+b[1])/2);m.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);sc.add(m)}
 var i;
 for(i=0;i<P.length;i++){var a=P[i],b=P[(i+1)%P.length];
-if(i===2){wallSeg([-2.8,-8],[-2,-8],0,H);wallSeg([2,-8],[2.8,-8],0,H);wallSeg([-2,-8],[2,-8],0,.9);wallSeg([-2,-8],[2,-8],2.8,H)}else wallSeg(a,b,0,H);
+wallSeg(a,b,0,H);
 var L=Math.hypot(b[0]-a[0],b[1]-a[1]),ry=-Math.atan2(b[1]-a[1],b[0]-a[0]),mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;
 [.04,H-.05].forEach(function(yy){var s=new T.Mesh(new T.BoxGeometry(L,.04,.04),led);s.position.set(mx,yy,mz);s.rotation.y=ry;sc.add(s)});
 box(.2,H,.2,cm,a[0],H/2,a[1]);}
@@ -92,15 +92,11 @@ var fg=new T.ShapeGeometry(sh);fg.rotateX(-Math.PI/2);suv(fg,.25,.25);
 sc.add(new T.Mesh(fg,fm));
 var cg=fg.clone(),ce=new T.Mesh(cg,wm);ce.position.y=H;sc.add(ce);
 // window frame at the far end
-box(4.3,.14,.3,cm,0,2.8,-7.9);box(4.3,.14,.3,cm,0,.9,-7.9);box(.14,2.0,.3,cm,-2.0,1.85,-7.9);box(.14,2.0,.3,cm,2.0,1.85,-7.9);
-box(3.9,.03,.03,led,0,2.72,-7.76);box(3.9,.03,.03,led,0,.98,-7.76);
+
 // ceiling light panels
 box(3.6,.03,1.0,wh,0,H-.03,-3.2);box(2.4,.03,.8,wh,0,H-.03,-6.2);box(2.4,.03,.8,wh,0,H-.03,0);
 // main console in front of the window
-box(3.2,.8,.9,cm,0,.4,-6.5);
-var sl=box(3.0,.07,.7,cm,0,.86,-6.52);sl.rotation.x=.4;
-[[-.85,1],[.85,2.3]].forEach(function(s){plane(1.3,.5,new T.MeshBasicMaterial({map:scr(256,100,s[1])}),s[0],.9,-6.5,-1.17,0)});
-box(3.2,.03,.03,led,0,.8,-6.03);
+
 // side consoles with long screens
 [-1,1].forEach(function(s){box(.8,.8,3,cm,s*3.8,.4,-2.5);box(.9,.05,3.1,cm,s*3.8,.82,-2.5);plane(2.8,.3,new T.MeshBasicMaterial({map:scr(512,64,s+3)}),s*3.39,.62,-2.5,0,-s*Math.PI/2)});
 // lights
@@ -122,9 +118,18 @@ m=new T.Mesh(new T.CylinderGeometry(.03,.03,.1,16),ch);m.position.set(0,1.27,.3)
 m=new T.Mesh(new T.CapsuleGeometry(.04,.34,6,14),lm);m.rotation.x=Math.PI/2;m.position.set(s*.38,.8,.02);G.add(m);
 m=new T.Mesh(new T.CylinderGeometry(.025,.025,.22,12),ch);m.position.set(s*.38,.66,.05);G.add(m)});
 m=new T.Mesh(new T.PlaneGeometry(1.2,1.2),new T.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.01;G.add(m);
-G.position.set(x,0,z);G.rotation.y=ry;sc.add(G);
+G.rotation.order='YXZ';G.position.set(x,0,z);G.rotation.y=ry;G.userData.p=[x,z];sc.add(G);SE.push(G);
 }
-seat(0,-2,0);seat(-1.25,.6,-.3);seat(1.25,.6,.3);
+// glass ball in the centre showing the view, seats in a ring around it facing it
+var BX=0,BY=1.35,BZ=-2.2,k;
+var gt=new T.CanvasTexture(document.getElementById('c'));gt.encoding=T.sRGBEncoding;gt.minFilter=T.LinearFilter;GT=gt;
+var inner=new T.Mesh(new T.SphereGeometry(.95,64,48),new T.MeshBasicMaterial({map:gt}));inner.position.set(BX,BY,BZ);sc.add(inner);
+var glass=new T.Mesh(new T.SphereGeometry(1.05,64,48),new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.14,roughness:0,metalness:0,clearcoat:1,clearcoatRoughness:0,envMapIntensity:2.5,depthWrite:false}));glass.position.set(BX,BY,BZ);sc.add(glass);
+var rim=new T.Mesh(new T.TorusGeometry(.6,.03,16,64),led);rim.rotation.x=Math.PI/2;rim.position.set(BX,.32,BZ);sc.add(rim);
+var ped=new T.Mesh(new T.CylinderGeometry(.5,.7,.22,48),ch);ped.position.set(BX,.11,BZ);sc.add(ped);
+var stem=new T.Mesh(new T.CylinderGeometry(.22,.3,.55,32),ch);stem.position.set(BX,.5,BZ);sc.add(stem);
+var bl=new T.PointLight(0x9fdcff,1.2,9);bl.position.set(BX,BY,BZ);sc.add(bl);
+for(k=0;k<6;k++){var a=k*Math.PI/3+Math.PI/6;seat(BX+Math.sin(a)*2.3,BZ+Math.cos(a)*2.3,a)}
 }
 // the whole cockpit moves with the ship: sway, tilt, shake, a kick when firing, and the swivel look-around
 function frame(){
@@ -144,9 +149,12 @@ amp=Math.min(1.6,Math.log(1+Math.abs(gs))/Math.LN10*.22);
 if(ag<140)amp+=1.2*(1-ag/140);
 sx=(Math.random()-.5)*2*amp;sy=(Math.random()-.5)*2*amp;
 }
-ang+=((sw?.7*Math.sin(t*.45):0)-ang)*.05;
-cam.position.set(-vx*.02+sx*.012,1.3+vy*.015+sy*.012+Math.sin(t*.9)*.004,3.2);
-cam.rotation.set(.04+sy*.002,ang,tl*.0157);
+if(sw)ang+=.006;
+GT.needsUpdate=true;
+// the room stays still: only the seats tilt, sway and shake with the ship
+SE.forEach(function(G,n){G.rotation.x=vy*.006+sy*.004;G.rotation.z=tl*.014+vx*.004+sx*.004;G.position.y=Math.abs(sy)*.01});
+cam.position.set(Math.sin(ang)*3.4,1.5,-2.2+Math.cos(ang)*3.4);
+cam.lookAt(0,1.2,-2.2);
 rn.render(sc,cam);
 }
 function loadT(cb){
