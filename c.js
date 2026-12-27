@@ -170,7 +170,7 @@ if(ag<140)amp+=1.2*(1-ag/140);
 sx=(Math.random()-.5)*2*amp;sy=(Math.random()-.5)*2*amp;
 }
 if(sw)ang+=.006;
-tz+=(ttz-tz)*.1;window._ob=tz<.02?30:34*Math.pow(1e9,tz);window._oa=ang;gt.needsUpdate=true;
+tz+=(ttz-tz)*.1;window._ob=30;uz=1-tz;var mp=tz>=.05;UG.visible=mp;disc.visible=!mp;if(mp&&window._U)updU(window._U);gt.needsUpdate=true;
 SE.forEach(function(G){G.rotation.x=vy*.006+sy*.004;G.rotation.z=tl*.014+vx*.004+sx*.004;G.position.y=Math.abs(sy)*.01});
 dist+=(tgt-dist)*.12;
 var ce=Math.cos(el);
