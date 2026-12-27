@@ -113,7 +113,7 @@ m=new T.Mesh(new T.CylinderGeometry(.16,.19,.03,24),ch);m.position.y=.015;G.add(
 m=new T.Mesh(new T.BoxGeometry(.06,.22,.05),ch);m.position.set(0,.14,-.02);G.add(m);
 m=new T.Mesh(new T.BoxGeometry(.86,.56,.05),new T.MeshStandardMaterial({color:0x14161c,roughness:.4,metalness:.5}));m.position.set(0,.48,0);G.add(m);
 m=new T.Mesh(new T.PlaneGeometry(.78,.48),new T.MeshBasicMaterial({map:tx,toneMapped:false}));m.position.set(0,.48,.027);G.add(m);
-G.position.set(x,.845,z);G.rotation.y=ry;sc.add(G);window._mn.push({c:k,x:k.getContext('2d'),t:tx,k:kind,g:G,s:m})}
+G.position.set(x,.845,z);G.rotation.y=ry;sc.add(G);window._mn.push({c:k,x:k.getContext('2d'),t:tx,k:kind,g:G,s:m,sel:-1,cur:0,np:0})}
 mon(3.8,-2.5,-Math.PI/2,'f');mon(-3.8,-3.3,Math.PI/2,'p');mon(-3.8,-1.7,Math.PI/2,'b');
 // lights
 sc.add(new T.HemisphereLight(0xffffff,0xb9c2d4,.55));
@@ -207,7 +207,7 @@ var x=o.x,W=320,H=200,s=U.s,t=Date.now()/1000,i,p,fw=null,up,rt,ds=0,tg=null,ttl
 x.fillStyle='#020611';x.fillRect(0,0,W,H);
 var ox=(s.f[0]+s.f[2])*500;x.fillStyle='#8aa0c8';for(i=0;i<50;i++)x.fillRect(md(i*97.3+ox,W),md(i*53.7+s.f[1]*300,H),1,1);
 if(o.k==='f'){var E=U.e||[],bd=1e99,d2;n=Math.min(E.length,200);ttl='FIGHTERS';for(i=0;i<n;i++){p=E[i];d2=(p.x-s.x)*(p.x-s.x)+(p.y-s.y)*(p.y-s.y)+(p.z-s.z)*(p.z-s.z);if(d2<bd){bd=d2;tg=p}}ds=Math.sqrt(bd);info=n+' CONTACTS'}
-else if(o.k==='p'){var P=U.p||[],bd2=1e99;ttl='PLANETS';for(i=0;i<P.length;i++){p=P[i];d2=(p.x-s.x)*(p.x-s.x)+(p.y-s.y)*(p.y-s.y)+(p.z-s.z)*(p.z-s.z);if(d2<bd2){bd2=d2;tg=p;idx=i}}ds=Math.sqrt(bd2);info=tg&&tg.n?String(tg.n).toUpperCase():''}
+else if(o.k==='p'){var P=U.p||[],bd2=1e99;ttl='PLANETS';for(i=0;i<P.length;i++){p=P[i];d2=(p.x-s.x)*(p.x-s.x)+(p.y-s.y)*(p.y-s.y)+(p.z-s.z)*(p.z-s.z);if(d2<bd2){bd2=d2;tg=p;idx=i}}ds=Math.sqrt(bd2);if(o.sel>=0&&o.sel<P.length){idx=o.sel;tg=P[idx];ds=Math.hypot(tg.x-s.x,tg.y-s.y,tg.z-s.z)}o.cur=idx;o.np=P.length;info=tg&&tg.n?'> '+String(tg.n).toUpperCase():''}
 else{var FA=window.FARS||[];ttl='BLACK HOLE';for(i=0;i<FA.length;i++)if(FA[i]&&FA[i].ms){tg=FA[i];break}if(tg)ds=Math.hypot(tg.x-s.x,tg.y-s.y,tg.z-s.z);info='EVENT HORIZON'}
 if(tg&&ds>1e-6){fw=[(tg.x-s.x)/ds,(tg.y-s.y)/ds,(tg.z-s.z)/ds];var u0=s.u,rl;rt=[u0[1]*fw[2]-u0[2]*fw[1],u0[2]*fw[0]-u0[0]*fw[2],u0[0]*fw[1]-u0[1]*fw[0]];rl=Math.hypot(rt[0],rt[1],rt[2]);if(rl<1e-4){u0=[1,0,0];rt=[u0[1]*fw[2]-u0[2]*fw[1],u0[2]*fw[0]-u0[0]*fw[2],u0[0]*fw[1]-u0[1]*fw[0]];rl=Math.hypot(rt[0],rt[1],rt[2])||1}rt=[rt[0]/rl,rt[1]/rl,rt[2]/rl];up=[fw[1]*rt[2]-fw[2]*rt[1],fw[2]*rt[0]-fw[0]*rt[2],fw[0]*rt[1]-fw[1]*rt[0]]}else fw=null;
 function pr(q,Fq){var dx=q.x-s.x,dy=q.y-s.y,dz=q.z-s.z,z=dx*fw[0]+dy*fw[1]+dz*fw[2];if(z<=0)return null;return[cx+(dx*rt[0]+dy*rt[1]+dz*rt[2])/z*Fq,cy-(dx*up[0]+dy*up[1]+dz*up[2])/z*Fq,z]}
@@ -354,7 +354,7 @@ F.ar.forEach(function(b){fgPose(F,b,ax,-s*.3*sdg(b))});F.posed=1}
 else if(F.posed){F.th.concat(F.ar).concat(F.sn||[]).forEach(function(b){fgRest(F,b)});F.posed=0}}
 function fgRay(e){var r=c.getBoundingClientRect(),rc=new T.Raycaster();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),cam);return rc}
 function fgHit(e){var F=window._fg;if(!F||!cam||!T||dd0)return 0;var rc=fgRay(e),b=new T.Vector3(),i,ys=[.3,.7,1.1,1.45];if(F.seated)F.P.getWorldPosition(b);else b.set(F.x,0,F.z);for(i=0;i<4;i++){if(rc.ray.distanceToPoint(new T.Vector3(b.x,b.y+ys[i],b.z))<.42)return 1}return 0}
-function fgTap(e){if(window._mz>=0){window._mz=-1;return}var Mq=window._mn;if(Mq&&Mq.length&&cam&&T&&!dd0){var hs=fgRay(e).intersectObjects(Mq.map(function(o){return o.s}),false);if(hs.length){window._mz=Mq.findIndex(function(o){return o.s===hs[0].object});return}}var F=window._fg;if(!F||!cam||!T||dd0)return;
+function fgTap(e){var Mq=window._mn;if(Mq&&Mq.length&&cam&&T&&!dd0){var hs=fgRay(e).intersectObjects(Mq.map(function(o){return o.s}),false);if(hs.length){var mi=Mq.findIndex(function(o){return o.s===hs[0].object}),mo2=Mq[mi],uv=hs[0].uv;if(mo2.k==='p'&&uv&&uv.y<.22&&uv.x<.72&&mo2.np>1){mo2.sel=((mo2.sel>=0?mo2.sel:(mo2.cur||0))+1)%mo2.np;return}if(window._mz>=0){window._mz=-1;return}window._mz=mi;return}}if(window._mz>=0){window._mz=-1;return}var F=window._fg;if(!F||!cam||!T||dd0)return;
 if(fgHit(e)){if(F.seated){if((window._gs||0)<1)fgStand()}else{var s9=SE[2].position;F.tx=s9.x;F.tz=s9.z;F.sitGo=1}return}
 if(!F.seated){var pt=new T.Vector3();if(fgRay(e).ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),pt)){F.tx=pt.x;F.tz=pt.z}}}
 function zoom(k){var l=Math.log(k)*.9;ttz=Math.max(0,Math.min(1,ttz+l))}
