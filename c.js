@@ -221,7 +221,7 @@ if(CC){CC[0]+=(-rt.x*dx+up.x*dy)*S;CC[1]+=(-rt.y*dx+up.y*dy)*S;CC[2]+=(-rt.z*dx+
 document.addEventListener('pointerup',function(e){
 if(!dg||e.pointerId!==dg.id)return;
 e.stopPropagation();
-if(!dg.m&&Date.now()-dg.t<300)tgt=tgt<.9?3.4:.7;
+if(!dg.m&&Date.now()-dg.t<300){if(ttz<.12)ttz=1;else ttz=Math.max(0,ttz-.2)}
 dg=null;
 },true);
 document.addEventListener('pointercancel',function(e){delete ps[e.pointerId];pp=0;dg=null},true);
