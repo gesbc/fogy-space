@@ -199,6 +199,10 @@ var lm2=new T.MeshBasicMaterial({color:lc,transparent:true,opacity:1,depthWrite:
 m=new T.Mesh(new T.CylinderGeometry(.012,.012,.02,8),bo);m.position.set(.5,.58,.2);G.add(m);
 G.position.set(x,1.5,z);G.rotation.y=ry;sc.add(G)}
 window._vl=[];vault(4.14,1.6,-Math.PI/2,0xff2a1a,1);vault(-4.14,1.6,Math.PI/2,0x2aff6a,0);
+var om=new T.MeshStandardMaterial({color:0xe8761a,roughness:.97,metalness:0}),tm=new T.MeshStandardMaterial({color:0xffb347,roughness:.9,metalness:0});
+box(1.1,.02,6.1,om,0,.011,.85);box(8.3,.02,1.1,om,0,.013,1.6);
+box(.06,.024,3.28,tm,-.52,.012,-.56);box(.06,.024,3.28,tm,.52,.012,-.56);box(.06,.024,1.78,tm,-.52,.012,3.01);box(.06,.024,1.78,tm,.52,.012,3.01);
+box(3.6,.026,.06,tm,-2.35,.014,1.08);box(3.6,.026,.06,tm,2.35,.014,1.08);box(3.6,.026,.06,tm,-2.35,.014,2.12);box(3.6,.026,.06,tm,2.35,.014,2.12);
 function gasTex(pal,sd){var k2=mk(512,512),x2=k2.getContext('2d'),arm,t,j,n=4+sd;x2.globalCompositeOperation='lighter';
 for(arm=0;arm<n;arm++)for(t=0;t<1;t+=.006){var rr3=10+t*236,an2=arm*6.283/n+t*(5.2+sd*.6)+(R()-.5)*.25,cx2=256+Math.cos(an2)*rr3+(R()-.5)*18,cy2=256+Math.sin(an2)*rr3+(R()-.5)*18,bs=14+t*46+R()*20,col=pal[(Math.random()*pal.length)|0],g2=x2.createRadialGradient(cx2,cy2,0,cx2,cy2,bs);g2.addColorStop(0,'rgba('+col+','+(.1+(1-t)*.08)+')');g2.addColorStop(1,'rgba('+col+',0)');x2.fillStyle=g2;x2.fillRect(cx2-bs,cy2-bs,bs*2,bs*2)}
 for(j=0;j<70;j++){var bx2=256+(R()-.5)*420,by2=256+(R()-.5)*420,bb=20+R()*50,cc=pal[(Math.random()*pal.length)|0],g3=x2.createRadialGradient(bx2,by2,0,bx2,by2,bb);g3.addColorStop(0,'rgba('+cc+',.06)');g3.addColorStop(1,'rgba('+cc+',0)');x2.fillStyle=g3;x2.fillRect(bx2-bb,by2-bb,bb*2,bb*2)}
