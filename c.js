@@ -185,7 +185,7 @@ for(i=0;i<40;i++){var sx2=R()*512,sy2=R()*512;dx.strokeStyle='rgba(120,120,110,'
 var vg=dx.createRadialGradient(256,256,60,256,256,300);vg.addColorStop(0,'rgba(255,255,255,.1)');vg.addColorStop(1,'rgba(90,90,80,.3)');dx.fillStyle=vg;dx.fillRect(0,0,512,512);
 var dt=new T.CanvasTexture(dk);dt.encoding=T.sRGBEncoding;
 var bm=new T.MeshStandardMaterial({color:0xe4e2dc,metalness:.05,roughness:.55,envMapIntensity:.5}),dm=new T.MeshStandardMaterial({map:dt,color:0xffffff,metalness:.05,roughness:.6,envMapIntensity:.5}),bo=new T.MeshStandardMaterial({color:0xcfcdc6,metalness:.1,roughness:.45,envMapIntensity:.6});
-m=new T.Mesh(new T.BoxGeometry(2.35,2.35,.14),bm);m.position.z=-.05;G.add(m);
+var FR=new T.Group();[[0,1.0875,2.35,.175],[0,-1.0875,2.35,.175],[1.0875,0,.175,2],[-1.0875,0,.175,2]].forEach(function(q){var fb=new T.Mesh(new T.BoxGeometry(q[2],q[3],.14),bm);fb.position.set(q[0],q[1],-.05);FR.add(fb)});
 m=new T.Mesh(new T.TorusGeometry(1.0,.1,20,72),bm);m.position.z=.03;G.add(m);
 m=new T.Mesh(new T.TorusGeometry(.88,.04,12,72),bo);m.position.z=.08;G.add(m);
 m=new T.Mesh(new T.CylinderGeometry(.86,.86,.2,64).rotateX(Math.PI/2),dm);m.position.z=.06;G.add(m);
@@ -201,7 +201,7 @@ m=new T.Mesh(new T.BoxGeometry(.5,.07,.08),bo);m.position.set(.4,-.62,.2);G.add(
 m=new T.Mesh(new T.CylinderGeometry(.08,.08,.05,24).rotateX(Math.PI/2),bm);m.position.set(.58,.58,.18);G.add(m);
 var lm2=new T.MeshBasicMaterial({color:lc,transparent:true,opacity:1,depthWrite:false}),lp=new T.PointLight(lc,1,5);m=new T.Mesh(new T.SphereGeometry(.07,16,12),lm2);m.position.set(.58,.58,.22);G.add(m);m=new T.Mesh(new T.TorusGeometry(.93,.03,12,72),lm2);m.position.z=.1;G.add(m);lp.position.set(0,0,.7);G.add(lp);window._vl.push({m:lm2,l:lp,r:bl2});
 m=new T.Mesh(new T.CylinderGeometry(.012,.012,.02,8),bo);m.position.set(.5,.58,.2);G.add(m);
-G.position.set(x,1.5,z);G.rotation.y=ry;sc.add(G);(window._vg=window._vg||[]).push({g:G,t:0,p:0,ch:null})}
+G.position.set(x,1.5,z);G.rotation.y=ry;sc.add(G);FR.position.set(x,1.5,z);FR.rotation.y=ry;sc.add(FR);(window._vg=window._vg||[]).push({g:G,t:0,p:0,ch:null})}
 window._vl=[];vault(4.14,1.6,-Math.PI/2,0xff2a1a,1);vault(-4.14,1.6,Math.PI/2,0x2aff6a,0);
 function mkCh(vg){var C=new T.Group(),m,i,k,Lg=10,N=20,tubes=[],L=[],f=0,wf=function(t){return .02+(1-t)};
 C.position.set(vg.position.x,1.5,vg.position.z);C.rotation.y=vg.rotation.y;sc.add(C);
