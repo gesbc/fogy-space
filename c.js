@@ -202,7 +202,7 @@ var lm2=new T.MeshBasicMaterial({color:lc,transparent:true,opacity:1,depthWrite:
 m=new T.Mesh(new T.CylinderGeometry(.012,.012,.02,8),bo);m.position.set(.5,.58,.2);G.add(m);
 G.position.set(x,1.5,z);G.rotation.y=ry;sc.add(G)}
 window._vl=[];vault(4.14,1.6,-Math.PI/2,0xff2a1a,1);vault(-4.14,1.6,Math.PI/2,0x2aff6a,0);
-var om=new T.MeshStandardMaterial({color:0xe8761a,roughness:.97,metalness:0}),tm=new T.MeshStandardMaterial({color:0xffb347,roughness:.9,metalness:0});
+var om=new T.MeshStandardMaterial({color:0xb4520a,roughness:.97,metalness:0}),tm=new T.MeshStandardMaterial({color:0xd4801f,roughness:.9,metalness:0});
 box(1.1,.02,6.1,om,0,.011,.85);box(8.3,.02,1.1,om,0,.013,1.6);
 box(.06,.024,3.28,tm,-.52,.012,-.56);box(.06,.024,3.28,tm,.52,.012,-.56);box(.06,.024,1.78,tm,-.52,.012,3.01);box(.06,.024,1.78,tm,.52,.012,3.01);
 box(3.6,.026,.06,tm,-2.35,.014,1.08);box(3.6,.026,.06,tm,2.35,.014,1.08);box(3.6,.026,.06,tm,-2.35,.014,2.12);box(3.6,.026,.06,tm,2.35,.014,2.12);
@@ -383,6 +383,7 @@ function fgStep(){var F=window._fg;if(!F||F.seated||dd0)return;if((window._gs||0
 var mv=0;if(F.jx||F.jy){var cd=new T.Vector3();cam.getWorldDirection(cd);cd.y=0;if(cd.length()<1e-4)cd.set(0,0,-1);cd.normalize();var cr2=new T.Vector3(-cd.z,0,cd.x),mx=cd.x*(-F.jy)+cr2.x*F.jx,mz=cd.z*(-F.jy)+cr2.z*F.jx;F.x+=mx*.014;F.z+=mz*.014;F.tx=F.x;F.tz=F.z;F.sitGo=0;F.ry=Math.atan2(mx,mz);mv=1}
 var dx=F.tx-F.x,dz=F.tz-F.z,d=Math.hypot(dx,dz);if(F.sitGo&&d<.1){F.sitGo=0;fgSit();return}if(!mv&&d>.04){var st=Math.min(d,F.sitGo?.018:.012);F.x+=dx/d*st;F.z+=dz/d*st;F.ry=Math.atan2(dx,dz);mv=1}
 var bx=F.x-BX,bz=F.z-BZ,bd=Math.hypot(bx,bz);if(bd<.55&&bd>1e-6){F.x=BX+bx/bd*.55;F.z=BZ+bz/bd*.55}
+var i2,sx2,sz2,sd2;for(i2=0;i2<SE.length;i2++){if(F.sitGo&&i2===2)continue;sx2=F.x-SE[i2].position.x;sz2=F.z-SE[i2].position.z;sd2=Math.hypot(sx2,sz2);if(sd2<.5&&sd2>1e-6){F.x=SE[i2].position.x+sx2/sd2*.5;F.z=SE[i2].position.z+sz2/sd2*.5}}
 var xl=3.9;if(F.z<-4)xl=3.9-(-4-F.z)*.35;if(F.x>xl)F.x=xl;if(F.x<-xl)F.x=-xl;if(F.z>3.5)F.z=3.5;if(F.z<-7.5)F.z=-7.5;
 var cr=F.P.rotation.y,ta=F.ry===undefined?cr:F.ry,da=(ta-cr+Math.PI*3)%(Math.PI*2)-Math.PI;F.P.rotation.y=cr+da*.2;F.P.position.set(F.x,mv?Math.abs(Math.sin(F.ph))*.03:0,F.z);fgWalk(F,mv)}
 function sdg(b){return /left|[_.]l$|[_.]l[_.]/i.test(b.name||'')?1:-1}
