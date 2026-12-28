@@ -458,7 +458,7 @@ var ov=null;
 var tgb=0;
 function sOrg(){var p=window._sp;return p&&Date.now()-p[3]<2000?(p[0]*100).toFixed(1)+'% '+(p[1]*100).toFixed(1)+'%':'50% 58%'}
 function sXY(){var p=window._sp;return p&&Date.now()-p[3]<2000?[p[0],p[1]]:[.5,.58]}
-function swirl(inn,ms){var r=gc.getBoundingClientRect(),k=document.createElement('canvas'),sc2=.5,W=k.width=Math.max(2,r.width*sc2|0),H=k.height=Math.max(2,r.height*sc2|0),x=k.getContext('2d'),xy=sXY(),ox=xy[0]*W,oy=xy[1]*H,RR=Math.hypot(W,H)*.6,N=170,P=[],i,t0=Date.now();
+function swirlOld(inn,ms){var r=gc.getBoundingClientRect(),k=document.createElement('canvas'),sc2=.5,W=k.width=Math.max(2,r.width*sc2|0),H=k.height=Math.max(2,r.height*sc2|0),x=k.getContext('2d'),xy=sXY(),ox=xy[0]*W,oy=xy[1]*H,RR=Math.hypot(W,H)*.6,N=170,P=[],i,t0=Date.now();
 k.style.cssText='position:fixed;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;pointer-events:none;z-index:99998';
 for(i=0;i<N;i++)P.push({a:Math.random()*6.283,r:.15+Math.random()*.85,s:.05+Math.random()*.12,g:150+Math.random()*90|0,w:5+Math.random()*9});
 document.body.appendChild(k);
@@ -467,6 +467,24 @@ x.clearRect(0,0,W,H);
 for(j=0;j<N;j++){p=P[j];an=p.a+f*p.w*(1.4-p.r);rr=p.r*(1-f*.92)*RR;px=ox+Math.cos(an)*rr;py=oy+Math.sin(an)*rr*.8;s=(p.s+.12*(1-f))*Math.min(W,H)*.5;
 g=x.createRadialGradient(px,py,0,px,py,s);g.addColorStop(0,'rgba('+p.g+','+p.g+','+(p.g+8)+','+(.5*env)+')');g.addColorStop(1,'rgba('+p.g+','+p.g+','+p.g+',0)');x.fillStyle=g;x.fillRect(px-s,py-s,s*2,s*2)}
 var cg=x.createRadialGradient(ox,oy,0,ox,oy,RR*.45*(1-f*.5));cg.addColorStop(0,'rgba(20,22,30,'+(.8*env)+')');cg.addColorStop(1,'rgba(20,22,30,0)');x.fillStyle=cg;x.fillRect(0,0,W,H);
+if(t<1)requestAnimationFrame(st);else if(k.parentNode)k.parentNode.removeChild(k)}
+st()}
+function swirl(inn,ms){var r=gc.getBoundingClientRect(),k=document.createElement('canvas'),sc2=.6,W=k.width=Math.max(2,r.width*sc2|0),H=k.height=Math.max(2,r.height*sc2|0),x=k.getContext('2d'),xy=sXY(),ox=xy[0]*W,oy=xy[1]*H,RR=Math.hypot(W,H)*.75,t0=Date.now(),CO=['#ff8a1e','#5ec8ff','#ffffff','#8a4cff'];
+k.style.cssText='position:fixed;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;pointer-events:none;z-index:99998';
+document.body.appendChild(k);
+function pt(a,d){return[ox+Math.cos(a)*d,oy+Math.sin(a)*d*.85]}
+function st(){var t=Math.min(1,(Date.now()-t0)/ms),sg=inn?-1:1,al=inn?Math.min(1,t*3)*Math.min(1,(1-t)*3.2):Math.min(1,t*6)*Math.min(1,(1-t)*2.6),rot=-sg*t*7,i,j,a,d,g,p,q,A,B;
+x.clearRect(0,0,W,H);x.globalAlpha=al;
+g=x.createRadialGradient(ox,oy,0,ox,oy,RR);g.addColorStop(0,'#ffffff');g.addColorStop(.1,'#ffd9a0');g.addColorStop(.32,'#2a1260');g.addColorStop(1,'#05020f');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.lineJoin='round';
+for(j=0;j<8;j++){x.beginPath();for(i=0;i<=30;i++){d=RR*Math.pow(i/30,1.9);a=rot+j*.7854+Math.log(1+i)*.9;p=pt(a,d);if(i)x.lineTo(p[0],p[1]);else x.moveTo(p[0],p[1])}
+for(i=30;i>=0;i--){d=RR*Math.pow(i/30,1.9);a=rot+j*.7854+Math.log(1+i)*.9+.33;q=pt(a,d);x.lineTo(q[0],q[1])}
+x.closePath();x.globalAlpha=al*.85;x.fillStyle=CO[j%4];x.fill();x.globalAlpha=al;x.lineWidth=3;x.strokeStyle='#0a0618';x.stroke()}
+for(i=0;i<9;i++){var e=(i/9+sg*t*2.2)%1;if(e<0)e+=1;d=RR*e*e;x.beginPath();x.ellipse(ox,oy,d,d*.85,rot*.5,0,6.283);x.lineWidth=2+8*e;x.strokeStyle='rgba(255,255,255,'+(.15+.6*e)+')';x.stroke()}
+for(j=0;j<26;j++){a=j*.2417+rot*1.6;var e2=(j*.37+sg*t*3)%1;if(e2<0)e2+=1;var e3=Math.max(0,e2-.07);A=pt(a,RR*e2*e2);B=pt(a,RR*e3*e3);x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.lineWidth=2+4*e2;x.strokeStyle='#fff';x.stroke()}
+var rr=RR*.1*(1+.25*Math.sin(t*30));x.beginPath();x.ellipse(ox,oy,rr,rr*.85,0,0,6.283);x.fillStyle='#000';x.fill();x.lineWidth=5;x.strokeStyle='#fff';x.stroke();
+for(j=0;j<7;j++){a=j*.9+t*9*-sg;d=RR*(.15+((j*.31+t*sg*-1.5)%1+1)%1*.55);p=pt(a,d);x.save();x.translate(p[0],p[1]);x.rotate(a);x.fillStyle='#fff';x.beginPath();x.moveTo(0,-9);x.lineTo(2.5,-2.5);x.lineTo(9,0);x.lineTo(2.5,2.5);x.lineTo(0,9);x.lineTo(-2.5,2.5);x.lineTo(-9,0);x.lineTo(-2.5,-2.5);x.closePath();x.fill();x.restore()}
+x.globalAlpha=1;
 if(t<1)requestAnimationFrame(st);else if(k.parentNode)k.parentNode.removeChild(k)}
 st()}
 function tog(){
