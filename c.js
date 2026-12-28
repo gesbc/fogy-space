@@ -490,6 +490,22 @@ st()}
 function tog(){
 if(tgb)return;
 var xy=sXY(),o=(xy[0]*100).toFixed(1)+'% '+(xy[1]*100).toFixed(1)+'%';
+if(window._cv){tgb=1;window._cv=0;c.style.touchAction='';if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);pf=null;
+gc.style.transformOrigin=o;gc.style.filter='';gc.style.transition='none';gc.style.transform='scale(16)';void gc.offsetWidth;gc.style.transition='transform .85s cubic-bezier(.1,.7,.3,1)';gc.style.transform='scale(1)';
+setTimeout(function(){gc.style.transition='';gc.style.transform='';tgb=0},880);return}
+window._cv=1;lyaw=0;lpit=0;fz=1;lk=null;lk2=null;ft=null;c.style.touchAction='none';tgb=1;
+loadT(function(){
+if(!window._cv){tgb=0;return}
+try{if(!built){build();built=1;sit()}cv.style.transition='none';cv.style.transform='';cv.style.filter='';cv.style.opacity='0';c.appendChild(cv);if(!run){run=1;lw=0;frame()}
+gc.style.transformOrigin=o;gc.style.filter='';gc.style.transition='none';gc.style.transform='scale(1)';void cv.offsetWidth;
+gc.style.transition='transform .85s cubic-bezier(.7,0,.9,.5)';gc.style.transform='scale(16)';
+setTimeout(function(){cv.style.opacity='1';gc.style.transition='';gc.style.transform='';tgb=0},870)}
+catch(e){window._cv=0;tgb=0;try{c.innerHTML=''}catch(x){}}
+});
+}
+function togOld(){
+if(tgb)return;
+var xy=sXY(),o=(xy[0]*100).toFixed(1)+'% '+(xy[1]*100).toFixed(1)+'%';
 if(window._cv){tgb=1;swirl(0,950);try{gc.style.transformOrigin=o;cv.style.transformOrigin=o;gc.style.transition='none';gc.style.transform='scale(10) rotate(-220deg)';gc.style.filter='blur(7px)';cv.style.transition='transform .55s ease-in,filter .55s ease-in';void gc.offsetWidth;gc.style.transition='transform .95s cubic-bezier(.2,.6,.3,1),filter .95s ease-out';gc.style.transform='scale(1) rotate(0deg)';gc.style.filter='blur(0px)';cv.style.transform='scale(.15) rotate(260deg)';cv.style.filter='blur(6px)'}catch(x){}
 setTimeout(function(){window._cv=0;tgb=0;c.style.touchAction='';gc.style.transition='';gc.style.transform='';gc.style.filter='';if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);if(cv){cv.style.transition='';cv.style.transform='';cv.style.filter='';cv.style.opacity=''}pf=null},980);return}
 window._cv=1;lyaw=0;lpit=0;fz=1;lk=null;lk2=null;ft=null;c.style.touchAction='none';tgb=1;
