@@ -455,13 +455,19 @@ var lw2=document.createElement('div');lw2.style.cssText='text-align:right;margin
 lb.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();try{lb.setPointerCapture(e.pointerId)}catch(x){}if(window._fl)window._fl(1)});
 ['pointerup','pointercancel','pointerleave'].forEach(function(n){lb.addEventListener(n,function(e){e.stopPropagation();if(window._fl)window._fl(0)})});
 var ov=null;
+var tgb=0;
 function tog(){
-if(window._cv){window._cv=0;c.style.touchAction='';if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);pf=null;return}
-window._cv=1;lyaw=0;lpit=0;fz=1;lk=null;lk2=null;ft=null;c.style.touchAction='none';
+if(tgb)return;
+if(window._cv){tgb=1;try{gc.style.transformOrigin='50% 50%';gc.style.transition='none';gc.style.transform='scale(2.6)';cv.style.transition='transform .55s ease-in,opacity .55s ease-in';void gc.offsetWidth;gc.style.transition='transform .55s ease-out';gc.style.transform='scale(1)';cv.style.transform='scale(1.9)';cv.style.opacity='0'}catch(x){}
+setTimeout(function(){window._cv=0;tgb=0;c.style.touchAction='';gc.style.transition='';gc.style.transform='';if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);if(cv){cv.style.transition='';cv.style.transform='';cv.style.opacity=''}pf=null},580);return}
+window._cv=1;lyaw=0;lpit=0;fz=1;lk=null;lk2=null;ft=null;c.style.touchAction='none';tgb=1;
 loadT(function(){
-if(!window._cv)return;
-try{if(!built){build();built=1;sit()}c.appendChild(cv);if(!run){run=1;lw=0;frame()}}
-catch(e){window._cv=0;try{c.innerHTML=''}catch(x){}}
+if(!window._cv){tgb=0;return}
+try{if(!built){build();built=1;sit()}cv.style.transition='none';cv.style.transform='scale(.4)';cv.style.opacity='0';c.appendChild(cv);if(!run){run=1;lw=0;frame()}
+gc.style.transformOrigin='50% 50%';gc.style.transition='none';gc.style.transform='scale(1)';void cv.offsetWidth;
+gc.style.transition='transform .55s ease-in';gc.style.transform='scale(2.6)';cv.style.transition='transform .55s ease-out,opacity .55s ease-out';cv.style.transform='scale(1)';cv.style.opacity='1';
+setTimeout(function(){gc.style.transition='';gc.style.transform='';cv.style.transition='';tgb=0},580)}
+catch(e){window._cv=0;tgb=0;try{c.innerHTML=''}catch(x){}}
 });
 }
 })();
