@@ -185,7 +185,7 @@ for(i=0;i<40;i++){var sx2=R()*512,sy2=R()*512;dx.strokeStyle='rgba(120,120,110,'
 var vg=dx.createRadialGradient(256,256,60,256,256,300);vg.addColorStop(0,'rgba(255,255,255,.1)');vg.addColorStop(1,'rgba(90,90,80,.3)');dx.fillStyle=vg;dx.fillRect(0,0,512,512);
 var dt=new T.CanvasTexture(dk);dt.encoding=T.sRGBEncoding;
 var bm=new T.MeshStandardMaterial({color:0xe4e2dc,metalness:.05,roughness:.55,envMapIntensity:.5}),dm=new T.MeshStandardMaterial({map:dt,color:0xffffff,metalness:.05,roughness:.6,envMapIntensity:.5}),bo=new T.MeshStandardMaterial({color:0xcfcdc6,metalness:.1,roughness:.45,envMapIntensity:.6});
-var FR=new T.Group();[[0,1.0875,2.35,.175],[0,-1.0875,2.35,.175],[1.0875,0,.175,2],[-1.0875,0,.175,2]].forEach(function(q){var fb=new T.Mesh(new T.BoxGeometry(q[2],q[3],.14),bm);fb.position.set(q[0],q[1],-.05);FR.add(fb)});
+var FR=new T.Group();[[0,1.0875,2.35,.175],[0,-1.0875,2.35,.175],[1.0875,0,.175,2],[-1.0875,0,.175,2]].forEach(function(q){var fb=new T.Mesh(new T.BoxGeometry(q[2],q[3],.14),bm);fb.position.set(q[0],q[1],-.05);FR.add(fb)});var cvs=new T.Shape();cvs.moveTo(-1.05,-1.05);cvs.lineTo(1.05,-1.05);cvs.lineTo(1.05,1.05);cvs.lineTo(-1.05,1.05);cvs.lineTo(-1.05,-1.05);var cvh=new T.Path();cvh.absarc(0,0,.97,0,6.2832,true);cvs.holes.push(cvh);var cvg=new T.ShapeGeometry(cvs,48);suv(cvg,.25,.25);var cvm=new T.Mesh(cvg,wm);cvm.position.z=-.12;FR.add(cvm);
 m=new T.Mesh(new T.TorusGeometry(1.0,.1,20,72),bm);m.position.z=.03;G.add(m);
 m=new T.Mesh(new T.TorusGeometry(.88,.04,12,72),bo);m.position.z=.08;G.add(m);
 m=new T.Mesh(new T.CylinderGeometry(.86,.86,.2,64).rotateX(Math.PI/2),dm);m.position.z=.06;G.add(m);
