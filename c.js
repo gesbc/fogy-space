@@ -143,20 +143,27 @@ mon(3.8,-2.5,-Math.PI/2,'f');mon(-3.8,-3.3,Math.PI/2,'p');mon(-3.8,-1.7,Math.PI/
 sc.add(new T.HemisphereLight(0xffffff,0xb9c2d4,.55));
 [[0,3.1,-3],[0,3.1,0.5],[0,3.1,-6.2],[0,3,3]].forEach(function(p){var l=new T.PointLight(0xffffff,.9,14);l.position.set(p[0],p[1],p[2]);sc.add(l)});
 [-3.5,3.5].forEach(function(x){var l=new T.PointLight(0x5ec8ff,.5,8);l.position.set(x,.4,-4);sc.add(l)});
-// seats: padded white leather on chrome pedestals
+// seats: futuristic Star Trek style chairs with glowing LCARS lights
 var bt=blob();
 function seat(x,z,ry){
-var G=new T.Group(),m;
-m=new T.Mesh(new T.CylinderGeometry(.3,.34,.05,40),ch);m.position.y=.025;G.add(m);
-m=new T.Mesh(new T.CylinderGeometry(.045,.06,.38,20),ch);m.position.y=.23;G.add(m);
-m=new T.Mesh(new T.CylinderGeometry(.2,.24,.07,32),ch);m.position.y=.44;G.add(m);
-m=new T.Mesh(ext(.6,.58,.12,.12,.04),lm);m.rotation.x=-Math.PI/2;m.position.set(0,.55,0);G.add(m);
-m=new T.Mesh(ext(.58,.68,.2,.12,.045),lm);m.position.set(0,.98,.28);m.rotation.x=.16;G.add(m);
-m=new T.Mesh(ext(.3,.17,.07,.1,.035),lm);m.position.set(0,1.4,.31);m.rotation.x=.16;G.add(m);
-m=new T.Mesh(new T.CylinderGeometry(.03,.03,.1,16),ch);m.position.set(0,1.27,.3);G.add(m);
+var G=new T.Group(),m,cy=new T.MeshBasicMaterial({color:0x5ec8ff}),og=new T.MeshBasicMaterial({color:0xff8a1e}),dk=new T.MeshStandardMaterial({color:0x181b23,roughness:.35,metalness:.6,envMapIntensity:.8});
+m=new T.Mesh(new T.CylinderGeometry(.34,.44,.05,48),ch);m.position.y=.025;G.add(m);
+m=new T.Mesh(new T.TorusGeometry(.31,.016,10,48),cy);m.rotation.x=Math.PI/2;m.position.y=.055;G.add(m);
+m=new T.Mesh(new T.CylinderGeometry(.06,.12,.34,28),ch);m.position.y=.24;G.add(m);
+m=new T.Mesh(new T.CylinderGeometry(.16,.2,.06,36),ch);m.position.y=.44;G.add(m);
+m=new T.Mesh(new T.TorusGeometry(.17,.014,10,36),og);m.rotation.x=Math.PI/2;m.position.y=.47;G.add(m);
+m=new T.Mesh(ext(.62,.6,.16,.11,.04),lm);m.rotation.x=-Math.PI/2;m.position.set(0,.55,0);G.add(m);
+m=new T.Mesh(ext(.56,.72,.2,.1,.04),lm);m.position.set(0,1.0,.3);m.rotation.x=.17;G.add(m);
+m=new T.Mesh(ext(.34,.16,.08,.09,.03),lm);m.position.set(0,1.42,.36);m.rotation.x=.17;G.add(m);
 [-1,1].forEach(function(s){
-m=new T.Mesh(new T.CapsuleGeometry(.04,.34,6,14),lm);m.rotation.x=Math.PI/2;m.position.set(s*.38,.8,.02);G.add(m);
-m=new T.Mesh(new T.CylinderGeometry(.025,.025,.22,12),ch);m.position.set(s*.38,.66,.05);G.add(m)});
+m=new T.Mesh(new T.BoxGeometry(.03,.5,.14),ch);m.position.set(s*.26,1.0,.3);m.rotation.x=.17;G.add(m);
+m=new T.Mesh(new T.BoxGeometry(.016,.44,.02),cy);m.position.set(s*.242,1.0,.2);m.rotation.x=.17;G.add(m);
+m=new T.Mesh(new T.BoxGeometry(.07,.1,.5),ch);m.position.set(s*.36,.76,.04);G.add(m);
+m=new T.Mesh(new T.BoxGeometry(.08,.026,.3),dk);m.position.set(s*.36,.82,.0);G.add(m);
+m=new T.Mesh(new T.BoxGeometry(.05,.012,.05),cy);m.position.set(s*.36,.836,-.1);G.add(m);
+m=new T.Mesh(new T.BoxGeometry(.05,.012,.05),og);m.position.set(s*.36,.836,.02);G.add(m);
+m=new T.Mesh(new T.CylinderGeometry(.02,.02,.16,10),ch);m.position.set(s*.36,.68,.08);G.add(m)});
+m=new T.Mesh(new T.BoxGeometry(.26,.03,.03),og);m.position.set(0,1.5,.34);G.add(m);
 m=new T.Mesh(new T.PlaneGeometry(1.2,1.2),new T.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.01;G.add(m);
 G.rotation.order='YXZ';G.position.set(x,0,z);G.rotation.y=ry;sc.add(G);SE.push(G);
 }
@@ -385,7 +392,7 @@ else{rn.localClippingEnabled=true;m.traverse(function(o){if(o.isMesh&&o.material
 P.add(m);P.rotation.y=Math.PI;P.position.set(hp?hp.x:0,hp?.64-hp.y:-.23,hp?.02+hp.z:-.02);SE[2].add(P);
 var sq=[];m.traverse(function(o){if(o.isBone)sq.push([o,o.quaternion.clone()])});window._fg={P:P,m:m,sv:sv,sq:sq,sp:P.position.clone(),pl:pl,hp:hp,seated:1,x:0,z:0,tx:0,tz:0,th:th,sn:sn,ar:ar,ph:0,amp:0,jx:0,jy:0,posed:0};
 }catch(e){}
-});
+},undefined,function(){window._sD=0;window._sR=0;if(ui+1<us.length){window._sI=ui+1;setTimeout(sit,300)}});
 }
 function loadT(cb){
 if(T){cb();return}
