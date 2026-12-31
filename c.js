@@ -554,12 +554,11 @@ setTimeout(function(){gc.style.transition='';gc.style.transform='';tgb=0},880);r
 window._cv=1;lyaw=0;lpit=0;fz=1;lk=null;lk2=null;ft=null;c.style.touchAction='none';tgb=1;
 loadT(function(){
 if(!window._cv){tgb=0;return}
-try{if(!built){build();built=1;sit()}cv.style.transition='none';cv.style.transform='';cv.style.filter='';cv.style.opacity='0';c.appendChild(cv);if(!run){run=1;lw=0;frame()}
+try{if(!built){build();built=1;sit()}cv.style.transition='none';cv.style.transform='';cv.style.filter='';cv.style.opacity='0.01';c.appendChild(cv);if(!run){run=1;lw=0;frame()}
 gc.style.transformOrigin=o;gc.style.filter='';gc.style.transition='none';gc.style.transform='scale(1)';void cv.offsetWidth;
 gc.style.transition='transform .85s cubic-bezier(.7,0,.9,.5)';gc.style.transform='scale(16)';
-cv.style.transformOrigin=o;cv.style.transform='scale(.8)';
-setTimeout(function(){cv.style.opacity='1';gc.style.transition='';gc.style.transform='';cv.style.transition='transform .55s cubic-bezier(.2,.65,.3,1)';cv.style.transform='scale(1)'},870);
-setTimeout(function(){cv.style.transition='';cv.style.transform='';tgb=0},1450)}
+setTimeout(function(){cv.style.opacity='1';tgb=0},870);
+setTimeout(function(){gc.style.transition='';gc.style.transform=''},1150)}
 catch(e){window._cv=0;tgb=0;try{c.innerHTML=''}catch(x){}}
 });
 }
@@ -580,4 +579,5 @@ catch(e){window._cv=0;tgb=0;try{c.innerHTML=''}catch(x){}}
 });
 }
 setTimeout(function(){if(built||window._cv)return;loadT(function(){if(built||window._cv)return;try{build();built=1;sit();try{if(rn.compile)rn.compile(sc,cam)}catch(e){}try{rn.render(sc,cam)}catch(e){}}catch(e){}})},1500);
+var fgn=0,fgw=setInterval(function(){if(window._fg&&rn&&!window._fgc){window._fgc=1;clearInterval(fgw);try{rn.compile(sc,cam);rn.render(sc,cam)}catch(e){}}else if(++fgn>150)clearInterval(fgw)},700);
 })();
