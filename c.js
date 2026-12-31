@@ -122,11 +122,11 @@ var ch=new T.MeshStandardMaterial({color:0xdfe3ea,metalness:1,roughness:.12,envM
 var qq=quilt();
 var lm=new T.MeshPhysicalMaterial({color:0xffffff,map:qq[0],bumpMap:qq[1],bumpScale:3,roughness:.42,metalness:0,clearcoat:.5,clearcoatRoughness:.35,envMapIntensity:.9});
 var led=new T.MeshBasicMaterial({color:0x5ec8ff}),wh=new T.MeshBasicMaterial({color:0xffffff});
-function wallSeg(a,b,y0,y1){if(a[0]===b[0]&&Math.abs(a[0])>4){var lo=Math.min(a[1],b[1]),hi=Math.max(a[1],b[1]),fw=a[1]<b[1];[[lo,.2,y0,y1],[3,hi,y0,y1],[.2,3,y0,.1],[.2,3,2.9,y1]].forEach(function(p){wallSeg2([a[0],fw?p[0]:p[1]],[a[0],fw?p[1]:p[0]],p[2],p[3])});return}wallSeg2(a,b,y0,y1)}
+function wallSeg(a,b,y0,y1){if(a[0]===b[0]&&Math.abs(a[0])>4){var lo=Math.min(a[1],b[1]),hi=Math.max(a[1],b[1]),fw=a[1]<b[1];[[lo,-.97,y0,y1],[.13,.2,y0,y1],[3,hi,y0,y1],[.2,3,y0,.1],[.2,3,2.9,y1],[-.97,.13,2.3,y1]].forEach(function(p){wallSeg2([a[0],fw?p[0]:p[1]],[a[0],fw?p[1]:p[0]],p[2],p[3])});return}wallSeg2(a,b,y0,y1)}
 function wallSeg2(a,b,y0,y1){var L=Math.hypot(b[0]-a[0],b[1]-a[1]),gm=new T.PlaneGeometry(L,y1-y0);suv(gm,L/4,(y1-y0)/4);var m=new T.Mesh(gm,wm);m.position.set((a[0]+b[0])/2,(y0+y1)/2,(a[1]+b[1])/2);m.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);sc.add(m)}
 var i;
 for(i=0;i<P.length;i++){var a=P[i],b=P[(i+1)%P.length];
-var dd9=(Math.abs((a[0]+b[0])/2)>3.0&&Math.abs((a[0]+b[0])/2)<3.6&&(a[1]+b[1])/2<-6.2&&(a[1]+b[1])/2>-7.0)?1:0;if(dd9){wallSeg(a,b,2.3,H)}else{wallSeg(a,b,0,H)}
+wallSeg(a,b,0,H)
 var L=Math.hypot(b[0]-a[0],b[1]-a[1]),ry=-Math.atan2(b[1]-a[1],b[0]-a[0]),mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;
 [.04,H-.05].forEach(function(yy){var s=new T.Mesh(new T.BoxGeometry(L,.04,.04),led);s.position.set(mx,yy,mz);s.rotation.y=ry;sc.add(s)});
 box(.2,H,.2,cm,a[0],H/2,a[1]);}
@@ -159,14 +159,15 @@ var lwhite=new T.MeshBasicMaterial({color:0xffffff});
 function lcars(w,h,sd9){var k=mk(w,h),c=k.getContext('2d'),i;c.fillStyle='#090f1a';c.fillRect(0,0,w,h);var cols=['#ffa040','#ff7a20','#6cc8ff','#b48cff','#ffd9a0'];for(i=0;i<8;i++){c.fillStyle=cols[i%cols.length];c.fillRect(i*w/8+1,1,w/8-3,h*(.06+.1*Math.abs(Math.sin(i*1.3+sd9))))}c.fillStyle='#ffa040';c.fillRect(w*.04,h*.22,w*.15,h*.07);c.fillStyle='#6cc8ff';c.fillRect(w*.22,h*.22,w*.3,h*.07);c.fillStyle='#ffd9a0';for(i=0;i<24;i++){c.fillRect(w*.05+i*w*.037,h*.36,w*.02,h*.14*(.4+Math.abs(Math.sin(i+sd9))))}c.fillStyle='#b48cff';c.fillRect(w*.04,h*.64,w*.5,h*.05);c.fillStyle='#ffa040';c.fillRect(0,h*.84,w,h*.16);var t=new T.CanvasTexture(k);t.encoding=T.sRGBEncoding;return t}
 function fft(){var k=mk(64,64),c=k.getContext('2d'),j;for(j=0;j<64;j+=6){c.fillStyle='rgba(255,175,80,.55)';c.fillRect(0,j,64,2)}var t=new T.CanvasTexture(k);t.wrapS=t.wrapT=T.RepeatWrapping;return t}
 [-1,1].forEach(function(s){
-var ry9=s>0?Math.atan2(-3.3,3.1):Math.atan2(3.3,3.1),G=new T.Group();G.position.set(s*3.3,0,-6.61);G.rotation.y=ry9;sc.add(G);
+var ry9=s>0?-Math.PI/2:Math.PI/2,G=new T.Group();G.position.set(s*4.2,0,-.42);G.rotation.y=ry9;sc.add(G);
 function bx(w,h,d,m,x,y,z){var b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);G.add(b);return b}
 function pl(w,h,m,x,y,z,rx,ry2){var p=new T.Mesh(new T.PlaneGeometry(w,h),m);p.position.set(x,y,z);p.rotation.set(rx||0,ry2||0,0);G.add(p);return p}
 var W=2.35,D=4.75,CH=3.05;
+bx(W-.55,CH,.06,wl9,(W+.55)/2,CH/2,-.03);bx(W-.55,CH,.06,wl9,-(W+.55)/2,CH/2,-.03);
 bx(2*W,.04,D,fl9,0,-.02,-D/2);bx(2*W,.04,D,wl9,0,CH,-D/2);
 bx(.06,CH,D,wl9,-W,CH/2,-D/2);bx(.06,CH,D,wl9,W,CH/2,-D/2);
 bx(1.55,CH,.06,wl9,-1.575,CH/2,-D);bx(1.55,CH,.06,wl9,1.575,CH/2,-D);bx(1.6,CH-2.35,.06,wl9,0,2.35+(CH-2.35)/2,-D);
-bx(.08,2.3,.14,ch,-.62,1.15,0);bx(.08,2.3,.14,ch,.62,1.15,0);bx(1.32,.1,.14,ch,0,2.3,0);
+bx(.08,2.3,.14,ch,-.55,1.15,0);bx(.08,2.3,.14,ch,.55,1.15,0);bx(1.18,.1,.14,ch,0,2.3,0);
 var c9=mk(256,64),x9=c9.getContext('2d');x9.fillStyle='#0a1c2e';x9.fillRect(0,0,256,64);x9.fillStyle='#8fd8ff';x9.font='bold 20px monospace';x9.textAlign='center';x9.fillText('LIVING QUARTERS',128,40);var st9=new T.CanvasTexture(c9);st9.encoding=T.sRGBEncoding;
 pl(1.2,.3,new T.MeshBasicMaterial({map:st9}),0,2.58,.06);
 var e1=new T.Mesh(new T.PlaneGeometry(.58,2.2),gl9);e1.position.set(-.3,1.15,.02);G.add(e1);
