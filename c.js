@@ -579,4 +579,5 @@ setTimeout(function(){gc.style.transition='';gc.style.transform='';gc.style.filt
 catch(e){window._cv=0;tgb=0;try{c.innerHTML=''}catch(x){}}
 });
 }
+setTimeout(function(){if(built||window._cv)return;loadT(function(){if(built||window._cv)return;try{build();built=1;sit();try{if(rn.compile)rn.compile(sc,cam)}catch(e){}try{rn.render(sc,cam)}catch(e){}}catch(e){}})},1500);
 })();
