@@ -146,6 +146,19 @@ m=new T.Mesh(new T.BoxGeometry(.86,.56,.05),new T.MeshStandardMaterial({color:0x
 m=new T.Mesh(new T.PlaneGeometry(.78,.48),new T.MeshBasicMaterial({map:tx,toneMapped:false}));m.position.set(0,.48,.027);G.add(m);
 G.position.set(x,.845,z);G.rotation.y=ry;sc.add(G);window._mn.push({c:k,x:k.getContext('2d'),t:tx,k:kind,g:G,s:m,sel:-1,cur:0,np:0})}
 mon(3.8,-2.5,-Math.PI/2,'f');mon(-3.8,-3.3,Math.PI/2,'p');mon(-3.8,-1.7,Math.PI/2,'b');
+(function(){try{var G9=new T.Group(),fm9=new T.MeshStandardMaterial({color:0xdfe3ea,metalness:1,roughness:.15,envMapIntensity:1.2}),gl9=new T.MeshPhysicalMaterial({color:0xdff3ff,transparent:true,opacity:.32,roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:0,envMapIntensity:2,depthWrite:false}),m9,c9=mk(256,64),x9=c9.getContext('2d');
+x9.fillStyle='#0a1c2e';x9.fillRect(0,0,256,64);x9.fillStyle='#8fd8ff';x9.font='bold 20px monospace';x9.textAlign='center';x9.fillText('LIVING QUARTERS',128,40);
+var st9=new T.CanvasTexture(c9);st9.encoding=T.sRGBEncoding;
+m9=new T.Mesh(new T.BoxGeometry(.08,2.3,.14),fm9);m9.position.set(-.62,1.15,0);G9.add(m9);
+m9=new T.Mesh(new T.BoxGeometry(.08,2.3,.14),fm9);m9.position.set(.62,1.15,0);G9.add(m9);
+m9=new T.Mesh(new T.BoxGeometry(1.32,.1,.14),fm9);m9.position.set(0,2.3,0);G9.add(m9);
+m9=new T.Mesh(new T.BoxGeometry(1.32,.06,.14),fm9);m9.position.set(0,0,0);G9.add(m9);
+m9=new T.Mesh(new T.PlaneGeometry(1.16,2.24),gl9);m9.position.set(0,1.15,.02);G9.add(m9);
+m9=new T.Mesh(new T.PlaneGeometry(1.12,2.2),new T.MeshBasicMaterial({color:0xffe2ae,transparent:true,opacity:.28}));m9.position.set(0,1.15,.01);G9.add(m9);
+m9=new T.Mesh(new T.BoxGeometry(.05,.28,.05),fm9);m9.position.set(.44,1.1,.12);G9.add(m9);
+m9=new T.Mesh(new T.PlaneGeometry(1.2,.3),new T.MeshBasicMaterial({map:st9}));m9.position.set(0,2.55,.05);G9.add(m9);
+var l9=new T.PointLight(0xffd28a,.7,4.5);l9.position.set(0,1.5,.5);G9.add(l9);
+G9.position.set(3.3,0,-6.61);G9.rotation.y=Math.atan2(-3.3,3.1);sc.add(G9)}catch(e){}})();
 // lights
 sc.add(new T.HemisphereLight(0xffffff,0xb9c2d4,.55));
 [[0,3.1,-3],[0,3.1,0.5],[0,3.1,-6.2],[0,3,3]].forEach(function(p){var l=new T.PointLight(0xffffff,.9,14);l.position.set(p[0],p[1],p[2]);sc.add(l)});
@@ -368,7 +381,7 @@ if(!window._dbe){var de=document.createElement('div');de.style.cssText='display:
 if(!dd0)SE.forEach(function(G){G.rotation.x=vy*.006+sy*.004;G.rotation.z=tl*.014+vx*.004+sx*.004;G.position.y=Math.abs(sy)*.01});
 dist+=(tgt-dist)*.12;
 var ce=Math.cos(el);
-cam.position.set(BX+Math.sin(ang)*ce*dist,BY+Math.sin(el)*dist,BZ+Math.cos(ang)*ce*dist);var F9=window._fg,tp9=F9&&!F9.seated&&!dd0?1:0,lx9=BX,ly9=BY,lz9=BZ;if(F9){F9.tv=(F9.tv||0)+(tp9-(F9.tv||0))*.1;var tv9=F9.tv;if(tv9>.001){var ox9=F9.x-BX,oz9=F9.z-BZ,ol9=Math.hypot(ox9,oz9);if(ol9<.3){ox9=0;oz9=1;ol9=1}var dx9=F9.x+ox9/ol9*2.4,dz9=F9.z+oz9/ol9*2.4,xl9=3.7;if(dz9<-4)xl9=3.7-(-4-dz9)*.35;var wo9=(Math.abs(dx9)>xl9||dz9>3.6||dz9<-7.4)?1:0;F9.ov=(F9.ov||0)+(wo9-(F9.ov||0))*.12;var o9=F9.ov,px9=dx9+(F9.x-dx9)*o9,py9=1.7+(3-1.7)*o9,pz9=dz9+(F9.z+.45-dz9)*o9;cam.position.x+=(px9-cam.position.x)*tv9;cam.position.y+=(py9-cam.position.y)*tv9;cam.position.z+=(pz9-cam.position.z)*tv9;lx9+=(F9.x-BX)*tv9;ly9+=(.9-BY)*tv9;lz9+=(F9.z-BZ)*tv9}}
+cam.position.set(BX+Math.sin(ang)*ce*dist,BY+Math.sin(el)*dist,BZ+Math.cos(ang)*ce*dist);var F9=window._fg,tp9=F9&&!F9.seated&&!dd0?1:0,lx9=BX,ly9=BY,lz9=BZ;if(F9){F9.tv=(F9.tv||0)+(tp9-(F9.tv||0))*.1;var tv9=F9.tv;if(tv9>.001){var fr9=F9.ry===undefined?Math.PI:F9.ry,bx9=-Math.sin(fr9),bz9=-Math.cos(fr9),dx9=F9.x+bx9*2.4,dz9=F9.z+bz9*2.4,xl9=3.7;if(dz9<-4)xl9=3.7-(-4-dz9)*.35;var wo9=(Math.abs(dx9)>xl9||dz9>3.6||dz9<-7.4)?1:0;F9.ov=(F9.ov||0)+(wo9-(F9.ov||0))*.12;var o9=F9.ov,px9=dx9+(F9.x-dx9)*o9,py9=1.75+(3-1.75)*o9,pz9=dz9+(F9.z+.45-dz9)*o9;cam.position.x+=(px9-cam.position.x)*tv9;cam.position.y+=(py9-cam.position.y)*tv9;cam.position.z+=(pz9-cam.position.z)*tv9;lx9+=(F9.x-BX)*tv9;ly9+=(1.45-BY)*tv9;lz9+=(F9.z-BZ)*tv9}}
 cam.lookAt(lx9,ly9,lz9);var Mz=window._mn,mzo=Mz&&window._mz>=0&&!dd0?Mz[window._mz]:null;window._mzv=(window._mzv||0)+((mzo?1:0)-(window._mzv||0))*.14;if(window._mzv>.002&&(mzo||window._mzl)){if(mzo)window._mzl=mzo;var mo=window._mzl,mv9=window._mzv,pp9=mo.g.localToWorld(new T.Vector3(0,.48,.8)),lp9=mo.g.localToWorld(new T.Vector3(0,.48,0));cam.position.x+=(pp9.x-cam.position.x)*mv9;cam.position.y+=(pp9.y-cam.position.y)*mv9;cam.position.z+=(pp9.z-cam.position.z)*mv9;lx9+=(lp9.x-lx9)*mv9;ly9+=(lp9.y-ly9)*mv9;lz9+=(lp9.z-lz9)*mv9;cam.lookAt(lx9,ly9,lz9)}if(window._mzv<=.002)window._mzl=null;var kq=1-(window._mzv||0);cam.rotateOnWorldAxis(new T.Vector3(0,1,0),lyaw*kq);cam.rotateX(lpit*kq);cam.fov=64*fz;cam.updateProjectionMatrix();disc.lookAt(cam.position);
 rn.render(sc,cam);
 }
