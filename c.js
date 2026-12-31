@@ -367,8 +367,11 @@ cam.lookAt(lx9,ly9,lz9);var Mz=window._mn,mzo=Mz&&window._mz>=0&&!dd0?Mz[window.
 rn.render(sc,cam);
 }
 function sit(){
-if(!T.GLTFLoader||!SE[2])return;
-new T.GLTFLoader().load('https://raw.githubusercontent.com/gesbc/fogy-model/main/d0f188fc-9403-4695-8550-cb24fffdc698.glb',function(g){
+if(window._sD||!SE[2])return;
+if(!T.GLTFLoader){window._sR=(window._sR||0)+1;if(window._sR<25)setTimeout(sit,400);return}
+window._sD=1;
+var us=['https://cdn.jsdelivr.net/gh/gesbc/fogy-model@main/d0f188fc-9403-4695-8550-cb24fffdc698.glb','https://raw.githubusercontent.com/gesbc/fogy-model/main/d0f188fc-9403-4695-8550-cb24fffdc698.glb'],ui=window._sI||0;
+new T.GLTFLoader().load(us[ui],function(g){
 try{
 var m=g.scene,bx=new T.Box3().setFromObject(m),h=bx.max.y-bx.min.y||1,k=1.7/h,P=new T.Group(),th=[],sn=[],pl=new T.Plane(new T.Vector3(0,1,0),-.6);
 m.scale.setScalar(k);m.position.y=-bx.min.y*k;
