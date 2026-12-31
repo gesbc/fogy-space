@@ -506,7 +506,7 @@ var mv=0;if(F.jx||F.jy){var cd=new T.Vector3();cam.getWorldDirection(cd);cd.y=0;
 var dx=F.tx-F.x,dz=F.tz-F.z,d=Math.hypot(dx,dz);if(F.sitGo&&d<.1){F.sitGo=0;fgSit();return}if(!mv&&d>.04){var st=Math.min(d,F.sitGo?.018:.012);F.x+=dx/d*st;F.z+=dz/d*st;F.ry=Math.atan2(dx,dz);mv=1}
 var bx=F.x-BX,bz=F.z-BZ,bd=Math.hypot(bx,bz);if(bd<.55&&bd>1e-6){F.x=BX+bx/bd*.55;F.z=BZ+bz/bd*.55}
 var i2,sx2,sz2,sd2;for(i2=0;i2<SE.length;i2++){if(F.sitGo&&i2===2)continue;sx2=F.x-SE[i2].position.x;sz2=F.z-SE[i2].position.z;sd2=Math.hypot(sx2,sz2);if(sd2<.5&&sd2>1e-6){F.x=SE[i2].position.x+sx2/sd2*.5;F.z=SE[i2].position.z+sz2/sd2*.5}}
-if(Math.abs(F.x)>3.12&&F.z<-.75&&F.z>-4.25){F.x=F.x<0?-3.12:3.12}
+if((F.zone===undefined||F.zone<0)&&Math.abs(F.x)>3.12&&F.z<-.75&&F.z>-4.25){F.x=F.x<0?-3.12:3.12}
 var qq9=window._fgClamp?window._fgClamp(F.x,F.z,F):null;if(qq9){F.x=qq9[0];F.z=qq9[1]}
 var cr=F.P.rotation.y,ta=F.ry===undefined?cr:F.ry,da=(ta-cr+Math.PI*3)%(Math.PI*2)-Math.PI;F.P.rotation.y=cr+da*.2;F.P.position.set(F.x,mv?Math.abs(Math.sin(F.ph))*.03:0,F.z);fgWalk(F,mv)}
 function sdg(b){return /left|[_.]l$|[_.]l[_.]/i.test(b.name||'')?1:-1}
