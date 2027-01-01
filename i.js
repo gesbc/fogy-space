@@ -70,8 +70,9 @@ d.textContent=t;
 if(off)setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},off);
 }catch(e){}
 }
-function lite(m){
+function lite(m,done){
 try{
+var Q=[],i=0;
 m.traverse(function(o){
 try{
 if(o.isMesh){
@@ -81,26 +82,34 @@ var mt=ms[q];if(!mt)continue;
 for(var kk in mt){
 var tx=mt[kk];
 if(tx&&tx.isTexture&&tx.image){
-try{
 var im=tx.image,w=im.width||512,h=im.height||512;
-if(w>128||h>128){
-var s2=128/Math.max(w,h),cv=document.createElement('canvas');
+if(w>128||h>128)Q.push([mt,kk,tx]);
+}
+}
+try{mt.needsUpdate=true}catch(e){}
+}
+}
+}catch(e){}
+});
+function step(){
+try{
+var t0=Date.now();
+while(i<Q.length&&Date.now()-t0<8){
+var j=Q[i++],mt=j[0],kk=j[1],tx=j[2];
+try{
+var im=tx.image,w=im.width||512,h=im.height||512,s2=128/Math.max(w,h),cv=document.createElement('canvas');
 cv.width=Math.max(1,Math.round(w*s2));cv.height=Math.max(1,Math.round(h*s2));
 cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
 var nt=new T.CanvasTexture(cv);nt.flipY=tx.flipY;nt.wrapS=tx.wrapS;nt.wrapT=tx.wrapT;
 if(tx.colorSpace!==undefined)nt.colorSpace=tx.colorSpace;
 nt.needsUpdate=true;mt[kk]=nt;try{tx.dispose()}catch(e){}
-}
 }catch(e){}
 }
 }catch(e){}
+if(i<Q.length)setTimeout(step,0);else if(done)try{done()}catch(e){}
 }
-mt.needsUpdate=true;
-}
-}
-}catch(e){}
-});
-}catch(e){}
+if(Q.length)step();else if(done)try{done()}catch(e){}
+}catch(e){if(done)try{done()}catch(e){}}
 }
 var alW=[],alX=null;
 function alVis(){
@@ -133,7 +142,9 @@ function go(){
 if(ui>=urls.length){hud(tag+' FAIL',6000);if(next)setTimeout(next,500);return}
 new T.GLTFLoader().load(urls[ui],function(g){
 try{
-var m=g.scene;g.animations=null;lite(m);
+var m=g.scene;g.animations=null;
+lite(m,function(){
+try{
 m.updateMatrixWorld(true);
 var bx=new T.Box3().setFromObject(m),h=bx.max.y-bx.min.y||1,k=1.8/h;
 var cr=new T.Vector3();bx.getCenter(cr);
@@ -145,6 +156,8 @@ m.scale.setScalar(k);m.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
 var w=new T.Group();w.add(m);w.position.set(cellx,0,zc);GS[0].add(w);
 hud(tag+' OK',4000);
 if(next)setTimeout(next,600);
+}catch(e){hud(tag+' ERR',6000);if(next)setTimeout(next,500)}
+});
 }catch(e){hud(tag+' ERR',6000);if(next)setTimeout(next,500)}
 },undefined,function(){ui++;go()});
 }
