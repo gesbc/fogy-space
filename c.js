@@ -503,8 +503,9 @@ function fgStand(){var F=window._fg;if(!F||!F.seated)return;lyaw=0;lpit=0;F.cy=u
 function fgSit(){var F=window._fg;if(!F||F.seated)return;lyaw=0;lpit=0;F.cy=undefined;F.pose=null;SE[2].add(F.P);F.sq.forEach(function(a){a[0].quaternion.copy(a[1])});F.P.position.copy(F.sp);F.P.rotation.set(0,Math.PI,0);if(!F.hp)fgClip(F,1);F.m.updateMatrixWorld(true);F.posed=0;F.amp=0;F.seated=1}
 function fgStep(){var F=window._fg;if(!F||F.seated||dd0)return;if((window._gs||0)>=1){fgSit();return}
 if(F.pose){if(F.pose.on){if(F.jx||F.jy){fgUp(F)}else{F.x=F.pose.cx;F.z=F.pose.cz;F.P.rotation.order='YXZ';F.P.rotation.set(F.pose.rx,F.pose.ry,0);F.P.position.set(F.pose.px,F.pose.py,F.pose.pz);F.amp=0;fgWalk(F,0);return}}}
-var mv=0;if(F.jx||F.jy){var cd=new T.Vector3();cam.getWorldDirection(cd);cd.y=0;if(cd.length()<1e-4)cd.set(0,0,-1);cd.normalize();var cr2=new T.Vector3(-cd.z,0,cd.x),mx=cd.x*(-F.jy)+cr2.x*F.jx,mz=cd.z*(-F.jy)+cr2.z*F.jx;F.x+=mx*.014;F.z+=mz*.014;F.tx=F.x;F.tz=F.z;F.sitGo=0;F.ry=Math.atan2(mx,mz);mv=1}
-var dx=F.tx-F.x,dz=F.tz-F.z,d=Math.hypot(dx,dz);if(F.sitGo&&d<.1){F.sitGo=0;fgSit();return}if(!mv&&d>.04){var st=Math.min(d,F.sitGo?.018:.012);F.x+=dx/d*st;F.z+=dz/d*st;F.ry=Math.atan2(dx,dz);mv=1}
+var nw9=Date.now(),dt9=Math.min(.05,(nw9-(window._fgDt||nw9-16))/1000);window._fgDt=nw9;
+var mv=0;if(F.jx||F.jy){var cd=new T.Vector3();cam.getWorldDirection(cd);cd.y=0;if(cd.length()<1e-4)cd.set(0,0,-1);cd.normalize();var cr2=new T.Vector3(-cd.z,0,cd.x),mx=cd.x*(-F.jy)+cr2.x*F.jx,mz=cd.z*(-F.jy)+cr2.z*F.jx;F.x+=mx*1.9*dt9;F.z+=mz*1.9*dt9;F.tx=F.x;F.tz=F.z;F.sitGo=0;F.ry=Math.atan2(mx,mz);mv=1}
+var dx=F.tx-F.x,dz=F.tz-F.z,d=Math.hypot(dx,dz);if(F.sitGo&&d<.1){F.sitGo=0;fgSit();return}if(!mv&&d>.04){var st=Math.min(d,(F.sitGo?2.2:1.5)*dt9);F.x+=dx/d*st;F.z+=dz/d*st;F.ry=Math.atan2(dx,dz);mv=1}
 if(F.pose&&!F.pose.on&&d<.16){F.pose.on=1;F.ry=F.pose.ry;F.x=F.pose.cx;F.z=F.pose.cz;F.P.rotation.order='YXZ';F.P.rotation.set(F.pose.rx,F.pose.ry,0);F.P.position.set(F.pose.px,F.pose.py,F.pose.pz);F.amp=0;fgWalk(F,0);return}
 var bx=F.x-BX,bz=F.z-BZ,bd=Math.hypot(bx,bz);if(bd<.55&&bd>1e-6){F.x=BX+bx/bd*.55;F.z=BZ+bz/bd*.55}
 var i2,sx2,sz2,sd2;for(i2=0;i2<SE.length;i2++){if(F.sitGo&&i2===2)continue;sx2=F.x-SE[i2].position.x;sz2=F.z-SE[i2].position.z;sd2=Math.hypot(sx2,sz2);if(sd2<.5&&sd2>1e-6){F.x=SE[i2].position.x+sx2/sd2*.5;F.z=SE[i2].position.z+sz2/sd2*.5}}
@@ -514,9 +515,9 @@ var cr=F.P.rotation.y,ta=F.ry===undefined?cr:F.ry,da=(ta-cr+Math.PI*3)%(Math.PI*
 function sdg(b){return /left|[_.]l$|[_.]l[_.]/i.test(b.name||'')?1:-1}
 function fgRest(F,b){var j;for(j=0;j<F.sv.length;j++)if(F.sv[j][0]===b){b.quaternion.copy(F.sv[j][1]);return}}
 function fgPose(F,b,ax,ang){fgRest(F,b);if(!b.parent)return;var pq=new T.Quaternion();b.parent.getWorldQuaternion(pq);var dq=new T.Quaternion().setFromAxisAngle(ax,ang),r=b.quaternion.clone();b.quaternion.copy(pq.clone().invert().multiply(dq).multiply(pq).multiply(r))}
-function fgWalk(F,mv){F.amp+=((mv?1:0)-F.amp)*.2;var dd=F.lx===undefined?0:Math.min(.05,Math.hypot(F.x-F.lx,F.z-F.lz));F.lx=F.x;F.lz=F.z;
+function fgWalk(F,mv){F.amp+=((mv?1:0)-F.amp)*.2;var dd=F.lx===undefined?0:Math.min(.08,Math.hypot(F.x-F.lx,F.z-F.lz));F.lx=F.x;F.lz=F.z;
 if(!F.L&&F.th[0]){F.P.updateMatrixWorld(true);var hv=new T.Vector3();F.th[0].getWorldPosition(hv);F.L=Math.max(.5,hv.y-F.P.position.y)}
-var A=.32,L=F.L||.85;if(mv)F.ph+=dd*Math.PI/(2*L*Math.sin(A));var s=Math.sin(F.ph)*F.amp;
+var A=.42,L=F.L||.85;if(mv)F.ph+=dd*Math.PI/(2*L*Math.sin(A));var s=Math.sin(F.ph)*F.amp;
 if(F.amp>.03){F.P.updateMatrixWorld(true);var ax=new T.Vector3(1,0,0).applyQuaternion(F.P.getWorldQuaternion(new T.Quaternion()));
 F.th.forEach(function(b){fgPose(F,b,ax,s*A*sdg(b))});
 (F.sn||[]).forEach(function(b){var k=Math.max(0,-Math.cos(F.ph)*sdg(b))*.7*F.amp;fgPose(F,b,ax,k)});
