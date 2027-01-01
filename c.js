@@ -659,7 +659,7 @@ setTimeout(function(){gc.style.transition='';gc.style.transform='';gc.style.filt
 catch(e){window._cv=0;tgb=0;try{c.innerHTML=''}catch(x){}}
 });
 }
-setTimeout(function(){if(built||window._cv)return;loadT(function(){if(built||window._cv)return;try{build();built=1;sit();try{if(rn.compile)rn.compile(sc,cam)}catch(e){}try{rn.render(sc,cam)}catch(e){}}catch(e){}})},1500);
+setTimeout(function(){if(built||window._cv)return;loadT(function(){if(built||window._cv)return;try{build();built=1;sit();try{if(rn.compile)rn.compile(sc,cam)}catch(e){}try{rn.render(sc,cam)}catch(e){}}catch(e){}})},120);
 var fgn=0,fgw=setInterval(function(){if(window._fg&&rn&&!window._fgc){window._fgc=1;clearInterval(fgw);try{rn.compile(sc,cam);rn.render(sc,cam)}catch(e){}}else if(++fgn>150)clearInterval(fgw)},700);
 var cdv=document.createElement('canvas');cdv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none;z-index:30';c.appendChild(cdv);
 requestAnimationFrame(function cdd(n){requestAnimationFrame(cdd);try{
@@ -674,6 +674,6 @@ x.save();x.textAlign='center';x.textBaseline='middle';x.font='bold '+Math.round(
 for(k=0;k<2;k++){x.globalAlpha=k?.6:1;x.fillText(num,W2/2+Math.sin(tt/37+k*9)*1.6,H2*.45+Math.cos(tt/41+k*5)*1.6)}
 x.restore();
 }catch(e){}});
-var _is=document.createElement('script');_is.src='https://cdn.jsdelivr.net/gh/gesbc/fogy-space@main/i.js?v=143';document.head.appendChild(_is);
+var _is=document.createElement('script');_is.src='https://cdn.jsdelivr.net/gh/gesbc/fogy-space@main/i.js?v=144';document.head.appendChild(_is);
 window._frameF=frame;window._togF=tog;window._vk=function(y,p){lyaw+=y;lpit=cl(lpit+p,1.4)};Object.defineProperty(window,'_rn',{get:function(){return rn},configurable:true});Object.defineProperty(window,'_cm',{get:function(){return cam},configurable:true});
 })();
