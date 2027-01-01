@@ -1,0 +1,118 @@
+// Fogyglow input + teleporter layer (v132)
+// Loaded by c.js as i.js — save this whole file as i.js in the fogy-space repo
+(function(){
+var KR={u:0,d:0,l:0,r:0,q:0,e:0},kOn=0,pf0=0,pst=0,vrB=null,tsel=-1,tdn=null;
+function kFlag(k){
+if(k==='ArrowUp'||k==='w'||k==='W')return 'u';
+if(k==='ArrowDown'||k==='s'||k==='S')return 'd';
+if(k==='ArrowLeft'||k==='a'||k==='A')return 'l';
+if(k==='ArrowRight'||k==='d'||k==='D')return 'r';
+if(k==='q'||k==='Q')return 'q';
+if(k==='e'||k==='E')return 'e';
+return null}
+window.addEventListener('keydown',function(e){
+var k=e.key;if(!k)return;
+if(k===' '||k==='f'||k==='F'){if(window._fl)window._fl(1);return}
+if(!window._cv)return;var f=kFlag(k);if(f)KR[f]=1;
+},true);
+window.addEventListener('keyup',function(e){
+var k=e.key;if(!k)return;
+if(k===' '||k==='f'||k==='F'){if(window._fl)window._fl(0);return}
+var f=kFlag(k);if(f)KR[f]=0;
+},true);
+function pad(){
+try{var gps=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gps.length;i++){if(gps[i]&&gps[i].connected)return gps[i]}}catch(e){}
+return null}
+function others(){var u=window._U;return (u&&u.o)||[]}
+window._md=function(o,u){
+if(o.k!=='f')return;
+var x=o.x,W=320,H=200,E=(u&&u.o)||[],i;
+x.save();
+x.fillStyle='rgba(2,8,18,.88)';x.fillRect(0,H-42,W,42);
+x.strokeStyle='rgba(94,200,255,.5)';x.lineWidth=1;x.strokeRect(.5,H-41.5,W-1,41);
+x.font='11px monospace';x.textAlign='left';
+if(!E.length){x.fillStyle='#5ec8ff';x.fillText('NO OTHER SHIPS ONLINE',10,H-16)}
+else{
+x.fillStyle='#5ec8ff';x.fillText('ONLINE SHIPS '+E.length+' - TAP ONE',8,H-28);
+for(i=0;i<E.length&&i<4;i++){
+var bx=8+i*76,on=(i===tsel);
+x.fillStyle=on?'#ffb84d':'#143a52';x.fillRect(bx,H-24,64,17);
+x.fillStyle=on?'#000':'#bfe8ff';x.fillText('SHIP '+(i+1),bx+9,H-11);
+}}
+x.restore()};
+document.addEventListener('pointerdown',function(e){tdn={x:e.clientX,y:e.clientY,t:Date.now()};},true);
+document.addEventListener('pointerup',function(e){
+if(!window._cv||!tdn)return;
+var d=tdn;tdn=null;
+if(Date.now()-d.t>450||Math.hypot(e.clientX-d.x,e.clientY-d.y)>10)return;
+var T=window.THREE,cm=window._cm,M=window._mn;
+if(!T||!cm||!M)return;
+var c=document.getElementById('crt');if(!c)return;
+var r=c.getBoundingClientRect();
+var rc=new T.Raycaster();
+rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),cm);
+var hs=rc.intersectObjects(M.map(function(o){return o.s}),false);
+if(!hs.length)return;
+var mi=M.findIndex(function(o){return o.s===hs[0].object}),o=M[mi],uv=hs[0].uv;
+if(!o||o.k!=='f'||!uv)return;
+if(uv.y>0.22)return;
+var E=others(),n=Math.min(E.length,4);
+if(!n)return;
+var px=uv.x*320;
+for(var i=0;i<n;i++){var bx=8+i*76;if(px>=bx&&px<=bx+64){tsel=(tsel===i?-1:i);return}}
+},true);
+function tick(){
+requestAnimationFrame(tick);
+if(vrB)vrB.style.display=window._cv?'block':'none';
+var F=window._fg,gp=pad(),fire=0;
+if(gp){var b=gp.buttons||[];if(b[0]&&(b[0].pressed||b[0].value>.5))fire=1;if(b[7]&&(b[7].pressed||b[7].value>.5))fire=1;
+if(b[9]&&(b[9].pressed||b[9].value>.5)){if(!pst){pst=1;try{window._togF()}catch(e){}}}else pst=0}
+if(fire&&!pf0){if(window._fl)window._fl(1)}else if(!fire&&pf0){if(window._fl)window._fl(0)}
+pf0=fire;
+if(window._cv&&F&&!F.seated){
+var kx=(KR.r?1:0)-(KR.l?1:0),ky=(KR.d?1:0)-(KR.u?1:0),rx=0,ry=0;
+if(gp){var a=gp.axes||[];if(a[0]&&Math.abs(a[0])>.18)kx+=a[0];if(a[1]&&Math.abs(a[1])>.18)ky+=a[1];if(a[2]&&Math.abs(a[2])>.18)rx=a[2];if(a[3]&&Math.abs(a[3])>.18)ry=a[3]}
+if(kx||ky){var l=Math.hypot(kx,ky);if(l>1){kx/=l;ky/=l}F.jx=kx;F.jy=ky;kOn=1}
+else if(kOn){F.jx=0;F.jy=0;kOn=0}
+if(rx&&window._vk)window._vk(rx*.045,ry*.035);
+if(KR.e&&window._vk)window._vk(.035,0);if(KR.q&&window._vk)window._vk(-.035,0);
+var U9=window._U;
+if(U9&&U9.s&&tsel>=0){
+var E9=others(),t9=E9[tsel];
+if(t9){
+var d9=Math.min(Math.hypot(F.x-4.14,F.z-1.6),Math.hypot(F.x+4.14,F.z-1.6));
+if(d9<0.9){
+U9.s.x=t9.x;U9.s.y=t9.y;U9.s.z=t9.z;
+tsel=-1;
+try{var fd=document.createElement('div');fd.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;background:#bfe8ff;opacity:.9;pointer-events:none;z-index:99999;transition:opacity .8s';document.body.appendChild(fd);setTimeout(function(){fd.style.opacity='0'},60);setTimeout(function(){if(fd.parentNode)fd.parentNode.removeChild(fd)},900)}catch(e){}
+}}
+}
+}
+}
+function startVR(){
+var rn=window._rn;if(!rn||!navigator.xr)return;
+navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor']}).then(function(s){
+try{rn.xr.enabled=true;rn.xr.setAnimationLoop(window._frameF);rn.xr.setSession(s)}catch(e){}
+window._xrA=1;
+s.addEventListener('end',function(){
+window._xrA=0;
+try{rn.xr.setAnimationLoop(null);rn.xr.enabled=false}catch(e){}
+if(window._cv)f();
+});
+}).catch(function(){});
+}
+function f(){requestAnimationFrame(window._frameF)}
+function mkVR(){
+if(vrB||!navigator.xr||!navigator.xr.isSessionSupported)return;
+navigator.xr.isSessionSupported('immersive-vr').then(function(ok){
+if(!ok||vrB)return;
+vrB=document.createElement('button');vrB.textContent='ENTER VR';
+vrB.style.cssText='position:fixed;right:12px;bottom:12px;z-index:99999;padding:10px 14px;border-radius:10px;border:2px solid #5ec8ff;background:rgba(8,14,24,.85);color:#e8f4ff;font:bold 14px sans-serif;display:none;cursor:pointer';
+vrB.addEventListener('pointerdown',function(e){e.stopPropagation()});
+vrB.addEventListener('click',function(e){e.stopPropagation();startVR()});
+document.body.appendChild(vrB);
+}).catch(function(){});
+}
+mkVR();
+tick();
+})();
