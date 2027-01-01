@@ -158,7 +158,7 @@ if(!pg.length)pg=[GS[0]];
 var w=new T.Group();w.add(m);
 try{pg[0].add(w);w.position.set(cellx,0,zc)}catch(e){w.position.set(0,0,-1.5);sc.add(w)}
 try{if(ANI.length){var cl=ANI[0];try{cl.tracks=cl.tracks.filter(function(tr){return !/\.position$/.test(tr.name)})}catch(e){}var mx=new T.AnimationMixer(m);mx.clipAction(cl).play();AMIX.push(mx)}}catch(e){}
-try{MOVS.push({w:w,a:Math.random()*6.28,ch:1.5+Math.random()*2,lo:cellx-.55,hi:cellx+.55,zl:-8.5,zh:-6.6})}catch(e){}
+try{MOVS.push({w:w,a:Math.random()*6.28,ch:1.5+Math.random()*2,lo:cellx-.55,hi:cellx+.55,zl:-8.5,zh:-6.6,bx0:cellx-.4,bx1:cellx+.4,bz0:-7.04,bz1:-8.94,bt:.48,ob:[[cellx+.56,cellx+1.14,-8.97,-8.53]]})}catch(e){}
 hud(tag+' OK k'+k.toFixed(2)+' h'+h.toFixed(1)+' n'+GS.length+' r'+pg.length+' at'+w.position.x.toFixed(1)+','+w.position.z.toFixed(1),0);
 if(next)setTimeout(next,600);
 }catch(e){hud(tag+' ERR',6000);if(next)setTimeout(next,500)}
@@ -173,7 +173,7 @@ loadInto('alein_walkin.glb','ALIEN',0,function(){loadInto('star_track_captin.glb
 var AMIX=[],MOVS=[],_pm=0;
 function tick(){
 requestAnimationFrame(tick);
-try{var tn=performance.now()/1000,dt=_pm?Math.min(.1,tn-_pm):0;_pm=tn;for(var mi=0;mi<AMIX.length;mi++)AMIX[mi].update(dt);for(var vi=0;vi<MOVS.length;vi++){var mv=MOVS[vi];mv.ch-=dt;if(mv.ch<=0){mv.a+=(Math.random()-.5)*1.8;mv.ch=1.5+Math.random()*2.2}var pp=mv.w.position;pp.x+=Math.sin(mv.a)*.45*dt;pp.z+=Math.cos(mv.a)*.45*dt;if(pp.x<mv.lo){pp.x=mv.lo;mv.a=-mv.a}if(pp.x>mv.hi){pp.x=mv.hi;mv.a=-mv.a}if(pp.z<mv.zl){pp.z=mv.zl;mv.a=Math.PI-mv.a}if(pp.z>mv.zh){pp.z=mv.zh;mv.a=Math.PI-mv.a}mv.w.rotation.y=mv.a}}catch(e){}
+try{var tn=performance.now()/1000,dt=_pm?Math.min(.1,tn-_pm):0;_pm=tn;for(var mi=0;mi<AMIX.length;mi++)AMIX[mi].update(dt);for(var vi=0;vi<MOVS.length;vi++){var mv=MOVS[vi];mv.ch-=dt;if(mv.ch<=0){mv.a+=(Math.random()-.5)*1.8;mv.ch=1.5+Math.random()*2.2}var pp=mv.w.position;pp.x+=Math.sin(mv.a)*.45*dt;pp.z+=Math.cos(mv.a)*.45*dt;if(pp.x<mv.lo){pp.x=mv.lo;mv.a=-mv.a}if(pp.x>mv.hi){pp.x=mv.hi;mv.a=-mv.a}if(pp.z<mv.zl){pp.z=mv.zl;mv.a=Math.PI-mv.a}if(pp.z>mv.zh){pp.z=mv.zh;mv.a=Math.PI-mv.a}for(var oi=0;oi<mv.ob.length;oi++){var ob=mv.ob[oi];if(pp.x>ob[0]&&pp.x<ob[1]&&pp.z>ob[2]&&pp.z<ob[3]){var dl=pp.x-ob[0],dr=ob[1]-pp.x,df=pp.z-ob[2],db=ob[3]-pp.z,mn=Math.min(dl,dr,df,db);if(mn===dl){pp.x=ob[0];mv.a=-mv.a}else if(mn===dr){pp.x=ob[1];mv.a=-mv.a}else if(mn===df){pp.z=ob[2];mv.a=Math.PI-mv.a}else{pp.z=ob[3];mv.a=Math.PI-mv.a}}}var onB=(pp.x>mv.bx0&&pp.x<mv.bx1&&pp.z<mv.bz0&&pp.z>mv.bz1);pp.y+=((onB?mv.bt:0)-pp.y)*Math.min(1,dt*6);mv.w.rotation.y=mv.a}}catch(e){}
 try{putAlien()}catch(e){}
 if(vrB)vrB.style.display=window._cv?'block':'none';
 var F=window._fg,gp=pad(),fire=0;
