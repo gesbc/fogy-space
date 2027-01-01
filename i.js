@@ -156,10 +156,9 @@ var pg=[],pi;
 for(pi=0;pi<GS.length;pi++){if(GS[pi].children&&GS[pi].children.length>30)pg.push(GS[pi])}
 if(!pg.length)pg=[GS[0]];
 var w=new T.Group();w.add(m);
-try{pg[0].updateMatrixWorld(true);var wp=new T.Vector3(cellx,0,zc);pg[0].localToWorld(wp);w.position.copy(wp)}catch(e){w.position.set(0,0,-1.5)}
-sc.add(w);
+try{pg[0].add(w);w.position.set(cellx,0,zc)}catch(e){w.position.set(0,0,-1.5);sc.add(w)}
 try{if(ANI.length){var mx=new T.AnimationMixer(m);mx.clipAction(ANI[0]).play();AMIX.push(mx)}}catch(e){}
-try{MOVS.push({w:w,a:Math.random()*6.28,ch:1+Math.random()*2,hx:w.position.x,hz:w.position.z})}catch(e){}
+try{MOVS.push({w:w,a:Math.random()*6.28,ch:1.5+Math.random()*2,lo:cellx-.55,hi:cellx+.55,zl:-8.5,zh:-6.6})}catch(e){}
 hud(tag+' OK k'+k.toFixed(2)+' h'+h.toFixed(1)+' n'+GS.length+' r'+pg.length+' at'+w.position.x.toFixed(1)+','+w.position.z.toFixed(1),0);
 if(next)setTimeout(next,600);
 }catch(e){hud(tag+' ERR',6000);if(next)setTimeout(next,500)}
@@ -174,7 +173,7 @@ loadInto('alein_walkin.glb','ALIEN',0,function(){loadInto('star_track_captin.glb
 var AMIX=[],MOVS=[],_pm=0;
 function tick(){
 requestAnimationFrame(tick);
-try{var tn=performance.now()/1000,dt=_pm?Math.min(.1,tn-_pm):0;_pm=tn;for(var mi=0;mi<AMIX.length;mi++)AMIX[mi].update(dt);for(var vi=0;vi<MOVS.length;vi++){var mv=MOVS[vi];mv.ch-=dt;if(mv.ch<=0){mv.a+=(Math.random()-.5)*2.6;mv.ch=1.2+Math.random()*2.2}var hx=mv.hx-mv.w.position.x,hz=mv.hz-mv.w.position.z;if(hx*hx+hz*hz>16)mv.a=Math.atan2(hx,hz);mv.w.position.x+=Math.sin(mv.a)*.5*dt;mv.w.position.z+=Math.cos(mv.a)*.5*dt;mv.w.rotation.y=mv.a}}catch(e){}
+try{var tn=performance.now()/1000,dt=_pm?Math.min(.1,tn-_pm):0;_pm=tn;for(var mi=0;mi<AMIX.length;mi++)AMIX[mi].update(dt);for(var vi=0;vi<MOVS.length;vi++){var mv=MOVS[vi];mv.ch-=dt;if(mv.ch<=0){mv.a+=(Math.random()-.5)*1.8;mv.ch=1.5+Math.random()*2.2}var pp=mv.w.position;pp.x+=Math.sin(mv.a)*.45*dt;pp.z+=Math.cos(mv.a)*.45*dt;if(pp.x<mv.lo){pp.x=mv.lo;mv.a=-mv.a}if(pp.x>mv.hi){pp.x=mv.hi;mv.a=-mv.a}if(pp.z<mv.zl){pp.z=mv.zl;mv.a=Math.PI-mv.a}if(pp.z>mv.zh){pp.z=mv.zh;mv.a=Math.PI-mv.a}mv.w.rotation.y=mv.a}}catch(e){}
 try{putAlien()}catch(e){}
 if(vrB)vrB.style.display=window._cv?'block':'none';
 var F=window._fg,gp=pad(),fire=0;
