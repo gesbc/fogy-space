@@ -62,21 +62,65 @@ var px=uv.x*320;
 for(var i=0;i<n;i++){var bx=8+i*76;if(px>=bx&&px<=bx+64){tsel=(tsel===i?-1:i);return}}
 },true);
 // ---- alien in the BRIG cells (loads ONCE, never retries) ----
+function hud(t,off){
+try{
+var d=document.getElementById('alh');
+if(!d){d=document.createElement('div');d.id='alh';d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99998;font:bold 11px monospace;color:#9fe8ff;background:rgba(4,10,20,.7);padding:3px 7px;border-radius:6px;pointer-events:none';document.body.appendChild(d)}
+d.textContent=t;
+if(off)setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},off);
+}catch(e){}
+}
+function lite(m){
+try{
+m.traverse(function(o){
+try{
+if(o.isSkinnedMesh)o.frustumCulled=false;
+if(o.isMesh){
+var ms=Array.isArray(o.material)?o.material:[o.material];
+for(var q=0;q<ms.length;q++){
+var mt=ms[q];if(!mt)continue;
+for(var kk in mt){
+var tx=mt[kk];
+if(tx&&tx.isTexture&&tx.image){
+try{
+var im=tx.image,w=im.width||512,h=im.height||512;
+if(w>256||h>256){
+var s2=256/Math.max(w,h),cv=document.createElement('canvas');
+cv.width=Math.max(1,Math.round(w*s2));cv.height=Math.max(1,Math.round(h*s2));
+cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+var nt=new T.CanvasTexture(cv);nt.flipY=tx.flipY;nt.wrapS=tx.wrapS;nt.wrapT=tx.wrapT;
+if(tx.colorSpace!==undefined)nt.colorSpace=tx.colorSpace;
+nt.needsUpdate=true;mt[kk]=nt;
+}catch(e){}
+}
+}catch(e){}
+}
+mt.needsUpdate=true;
+}
+}
+}catch(e){}
+});
+}catch(e){}
+}
 function putAlien(){
 if(window._alD)return;
 var T=window.THREE;
 if(!T||!T.GLTFLoader||!window._mn||!window._mn.length)return;
 if(!window._mn[0].g||!window._mn[0].g.parent)return;
+var F=window._fg;
+if(F&&typeof F.z==='number'&&F.z>-6.5)return;
 var sc=window._mn[0].g.parent,GS=[],i,o;
 for(i=0;i<sc.children.length;i++){o=sc.children[i];if(Math.abs(Math.abs(o.position.x)-4.1285)<.01&&Math.abs(o.position.z+4.953)<.01)GS.push(o)}
 if(!GS.length)return;
 window._alD=1;
 var urls=['https://cdn.jsdelivr.net/gh/gesbc/fogy-model@main/alein_walkin.glb','https://raw.githubusercontent.com/gesbc/fogy-model/main/alein_walkin.glb'],ui=0;
+hud('ALIEN LOADING');
 function go(){
-if(ui>=urls.length)return;
+if(ui>=urls.length){hud('ALIEN FAIL',6000);return}
 new T.GLTFLoader().load(urls[ui],function(g){
 try{
-var m=g.scene;m.updateMatrixWorld(true);
+var m=g.scene;g.animations=null;lite(m);
+m.updateMatrixWorld(true);
 var bx=new T.Box3().setFromObject(m),h=bx.max.y-bx.min.y||1,k=1.8/h;
 var cr=new T.Vector3();bx.getCenter(cr);
 var dz=bx.max.z-bx.min.z||1,dx=bx.max.x-bx.min.x||1;
@@ -85,7 +129,8 @@ if(dx*k>1.8)k=(1.8/dx)*k;
 var zf=(bx.max.z-cr.z)*k,zc=-6.45-zf;
 m.scale.setScalar(k);m.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
 var w=new T.Group();w.add(m);w.position.set(0,0,zc);GS[0].add(w);
-}catch(e){}
+hud('ALIEN OK',4000);
+}catch(e){hud('ALIEN ERR',6000)}
 },undefined,function(){ui++;go()});
 }
 go();
