@@ -157,7 +157,7 @@ for(pi=0;pi<GS.length;pi++){if(GS[pi].children&&GS[pi].children.length>30)pg.pus
 if(!pg.length)pg=[GS[0]];
 var w=new T.Group();w.add(m);
 try{pg[0].add(w);w.position.set(cellx,0,zc)}catch(e){w.position.set(0,0,-1.5);sc.add(w)}
-try{if(ANI.length){var mx=new T.AnimationMixer(m);mx.clipAction(ANI[0]).play();AMIX.push(mx)}}catch(e){}
+try{if(ANI.length){var cl=ANI[0];try{cl.tracks=cl.tracks.filter(function(tr){return !/\.position$/.test(tr.name)})}catch(e){}var mx=new T.AnimationMixer(m);mx.clipAction(cl).play();AMIX.push(mx)}}catch(e){}
 try{MOVS.push({w:w,a:Math.random()*6.28,ch:1.5+Math.random()*2,lo:cellx-.55,hi:cellx+.55,zl:-8.5,zh:-6.6})}catch(e){}
 hud(tag+' OK k'+k.toFixed(2)+' h'+h.toFixed(1)+' n'+GS.length+' r'+pg.length+' at'+w.position.x.toFixed(1)+','+w.position.z.toFixed(1),0);
 if(next)setTimeout(next,600);
