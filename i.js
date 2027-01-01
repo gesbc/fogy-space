@@ -83,12 +83,8 @@ var dz=bx.max.z-bx.min.z||1,dx=bx.max.x-bx.min.x||1;
 if(dz*k>.6)k=(.6/dz)*k;
 if(dx*k>1.8)k=(1.8/dx)*k;
 var zf=(bx.max.z-cr.z)*k,zc=-6.45-zf;
-for(var j=0;j<GS.length;j++){
-var mm=(j===0)?m:m.clone(true);
-mm.scale.setScalar(k);mm.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
-var w=new T.Group();w.add(mm);w.position.set(0,0,zc);GS[j].add(w);
-var li=new T.PointLight(0xbfe8ff,.9,4);li.position.set(0,2.1,zc+.05);GS[j].add(li);
-}
+m.scale.setScalar(k);m.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
+var w=new T.Group();w.add(m);w.position.set(0,0,zc);GS[0].add(w);
 }catch(e){}
 },undefined,function(){ui++;go()});
 }
