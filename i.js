@@ -153,7 +153,8 @@ if(dx*k>1.8)k=(1.8/dx)*k;
 var zf=(bx.max.z-cr.z)*k,zc=-6.45-zf;
 m.scale.setScalar(k);m.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
 var w=new T.Group();w.add(m);w.position.set(cellx,0,zc);GS[0].add(w);
-hud(tag+' OK',4000);
+for(var gi=1;gi<GS.length;gi++){try{var w2=new T.Group();w2.add(m.clone(true));w2.position.set(cellx,0,zc);GS[gi].add(w2)}catch(e){}}
+hud(tag+' OK k'+k.toFixed(2)+' h'+h.toFixed(1)+' z'+zc.toFixed(1)+' n'+GS.length,0);
 if(next)setTimeout(next,600);
 }catch(e){hud(tag+' ERR',6000);if(next)setTimeout(next,500)}
 });
