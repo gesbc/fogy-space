@@ -141,7 +141,7 @@ function go(){
 if(ui>=urls.length){hud(tag+' FAIL',6000);if(next)setTimeout(next,500);return}
 new T.GLTFLoader().load(urls[ui],function(g){
 try{
-var m=g.scene;g.animations=null;
+var m=g.scene;var ANI=(g.animations||[]).slice();g.animations=null;
 lite(m,function(){
 try{
 m.updateMatrixWorld(true);
@@ -158,6 +158,7 @@ if(!pg.length)pg=[GS[0]];
 var w=new T.Group();w.add(m);
 try{pg[0].updateMatrixWorld(true);var wp=new T.Vector3(cellx,0,zc);pg[0].localToWorld(wp);w.position.copy(wp)}catch(e){w.position.set(0,0,-1.5)}
 sc.add(w);
+try{if(ANI.length){var mx=new T.AnimationMixer(m);mx.clipAction(ANI[0]).play();AMIX.push(mx)}}catch(e){}
 hud(tag+' OK k'+k.toFixed(2)+' h'+h.toFixed(1)+' n'+GS.length+' r'+pg.length+' at'+w.position.x.toFixed(1)+','+w.position.z.toFixed(1),0);
 if(next)setTimeout(next,600);
 }catch(e){hud(tag+' ERR',6000);if(next)setTimeout(next,500)}
@@ -169,8 +170,10 @@ go();
 }
 loadInto('alein_walkin.glb','ALIEN',0,function(){loadInto('star_track_captin.glb','CAPTAIN',2.1)});
 }
+var AMIX=[],_pm=0;
 function tick(){
 requestAnimationFrame(tick);
+try{var tn=performance.now()/1000,dt=_pm?Math.min(.1,tn-_pm):0;_pm=tn;for(var mi=0;mi<AMIX.length;mi++)AMIX[mi].update(dt)}catch(e){}
 try{putAlien()}catch(e){}
 if(vrB)vrB.style.display=window._cv?'block':'none';
 var F=window._fg,gp=pad(),fire=0;
