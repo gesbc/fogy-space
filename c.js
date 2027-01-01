@@ -674,6 +674,6 @@ x.save();x.textAlign='center';x.textBaseline='middle';x.font='bold '+Math.round(
 for(k=0;k<2;k++){x.globalAlpha=k?.6:1;x.fillText(num,W2/2+Math.sin(tt/37+k*9)*1.6,H2*.45+Math.cos(tt/41+k*5)*1.6)}
 x.restore();
 }catch(e){}});
-var _is=document.createElement('script');_is.src='https://cdn.jsdelivr.net/gh/gesbc/fogy-space@main/i.js?v=139';document.head.appendChild(_is);
+var _is=document.createElement('script');_is.src='https://cdn.jsdelivr.net/gh/gesbc/fogy-space@main/i.js?v=140';document.head.appendChild(_is);
 window._frameF=frame;window._togF=tog;window._vk=function(y,p){lyaw+=y;lpit=cl(lpit+p,1.4)};Object.defineProperty(window,'_rn',{get:function(){return rn},configurable:true});Object.defineProperty(window,'_cm',{get:function(){return cam},configurable:true});
 })();
