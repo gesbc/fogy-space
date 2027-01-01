@@ -74,7 +74,6 @@ function lite(m){
 try{
 m.traverse(function(o){
 try{
-if(o.isSkinnedMesh)o.frustumCulled=false;
 if(o.isMesh){
 var ms=Array.isArray(o.material)?o.material:[o.material];
 for(var q=0;q<ms.length;q++){
@@ -84,8 +83,8 @@ var tx=mt[kk];
 if(tx&&tx.isTexture&&tx.image){
 try{
 var im=tx.image,w=im.width||512,h=im.height||512;
-if(w>256||h>256){
-var s2=256/Math.max(w,h),cv=document.createElement('canvas');
+if(w>128||h>128){
+var s2=128/Math.max(w,h),cv=document.createElement('canvas');
 cv.width=Math.max(1,Math.round(w*s2));cv.height=Math.max(1,Math.round(h*s2));
 cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
 var nt=new T.CanvasTexture(cv);nt.flipY=tx.flipY;nt.wrapS=tx.wrapS;nt.wrapT=tx.wrapT;
@@ -114,10 +113,11 @@ var sc=window._mn[0].g.parent,GS=[],i,o;
 for(i=0;i<sc.children.length;i++){o=sc.children[i];if(Math.abs(Math.abs(o.position.x)-4.1285)<.01&&Math.abs(o.position.z+4.953)<.01)GS.push(o)}
 if(!GS.length)return;
 window._alD=1;
-var urls=['https://cdn.jsdelivr.net/gh/gesbc/fogy-model@main/alein_walkin.glb','https://raw.githubusercontent.com/gesbc/fogy-model/main/alein_walkin.glb'],ui=0;
-hud('ALIEN LOADING');
+function loadInto(file,tag,cellx){
+var urls=['https://cdn.jsdelivr.net/gh/gesbc/fogy-model@main/'+file,'https://raw.githubusercontent.com/gesbc/fogy-model/main/'+file],ui=0;
+hud(tag+' LOADING');
 function go(){
-if(ui>=urls.length){hud('ALIEN FAIL',6000);return}
+if(ui>=urls.length){hud(tag+' FAIL',6000);return}
 new T.GLTFLoader().load(urls[ui],function(g){
 try{
 var m=g.scene;g.animations=null;lite(m);
@@ -129,12 +129,15 @@ if(dz*k>.6)k=(.6/dz)*k;
 if(dx*k>1.8)k=(1.8/dx)*k;
 var zf=(bx.max.z-cr.z)*k,zc=-6.45-zf;
 m.scale.setScalar(k);m.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
-var w=new T.Group();w.add(m);w.position.set(0,0,zc);GS[0].add(w);
-hud('ALIEN OK',4000);
-}catch(e){hud('ALIEN ERR',6000)}
+var w=new T.Group();w.add(m);w.position.set(cellx,0,zc);GS[0].add(w);
+hud(tag+' OK',4000);
+}catch(e){hud(tag+' ERR',6000)}
 },undefined,function(){ui++;go()});
 }
 go();
+}
+loadInto('alein_walkin.glb','ALIEN',0);
+loadInto('star_track_captin.glb','CAPTAIN',2.1);
 }
 function tick(){
 requestAnimationFrame(tick);
