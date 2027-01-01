@@ -155,6 +155,7 @@ m.scale.setScalar(k);m.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
 var w=new T.Group();w.add(m);w.position.set(cellx,0,zc);GS[0].add(w);
 for(var gi=1;gi<GS.length;gi++){try{var w2=new T.Group();w2.add(m.clone(true));w2.position.set(cellx,0,zc);GS[gi].add(w2)}catch(e){}}
 hud(tag+' OK k'+k.toFixed(2)+' h'+h.toFixed(1)+' z'+zc.toFixed(1)+' n'+GS.length,0);
+try{var fp=window._fg;if(fp&&!window._fpT){window._fpT=1;var w3=new T.Group();w3.add(m.clone(true));w3.position.set(fp.x,0,fp.z-1.5);sc.add(w3)}}catch(e){}
 if(next)setTimeout(next,600);
 }catch(e){hud(tag+' ERR',6000);if(next)setTimeout(next,500)}
 });
