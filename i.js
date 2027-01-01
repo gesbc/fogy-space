@@ -89,7 +89,7 @@ cv.width=Math.max(1,Math.round(w*s2));cv.height=Math.max(1,Math.round(h*s2));
 cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
 var nt=new T.CanvasTexture(cv);nt.flipY=tx.flipY;nt.wrapS=tx.wrapS;nt.wrapT=tx.wrapT;
 if(tx.colorSpace!==undefined)nt.colorSpace=tx.colorSpace;
-nt.needsUpdate=true;mt[kk]=nt;
+nt.needsUpdate=true;mt[kk]=nt;try{tx.dispose()}catch(e){}
 }
 }catch(e){}
 }
@@ -102,22 +102,35 @@ mt.needsUpdate=true;
 });
 }catch(e){}
 }
+var alW=[],alX=null;
+function alVis(){
+try{
+if(!alW.length)return;
+var T=window.THREE,F=window._fg;
+if(!T||!F)return;
+for(var i=0;i<alW.length;i++){
+var w=alW[i];if(!w.parent)continue;
+if(!alX)alX=new T.Vector3();
+w.getWorldPosition(alX);
+var dx6=F.x-alX.x,dz6=F.z-alX.z;
+w.visible=(dx6*dx6+dz6*dz6)<130;
+}
+}catch(e){}
+}
 function putAlien(){
 if(window._alD)return;
 var T=window.THREE;
 if(!T||!T.GLTFLoader||!window._mn||!window._mn.length)return;
 if(!window._mn[0].g||!window._mn[0].g.parent)return;
-var F=window._fg;
-if(F&&typeof F.z==='number'&&F.z>-6.5)return;
 var sc=window._mn[0].g.parent,GS=[],i,o;
 for(i=0;i<sc.children.length;i++){o=sc.children[i];if(Math.abs(Math.abs(o.position.x)-4.1285)<.01&&Math.abs(o.position.z+4.953)<.01)GS.push(o)}
 if(!GS.length)return;
 window._alD=1;
-function loadInto(file,tag,cellx){
+function loadInto(file,tag,cellx,next){
 var urls=['https://cdn.jsdelivr.net/gh/gesbc/fogy-model@main/'+file,'https://raw.githubusercontent.com/gesbc/fogy-model/main/'+file],ui=0;
 hud(tag+' LOADING');
 function go(){
-if(ui>=urls.length){hud(tag+' FAIL',6000);return}
+if(ui>=urls.length){hud(tag+' FAIL',6000);if(next)setTimeout(next,500);return}
 new T.GLTFLoader().load(urls[ui],function(g){
 try{
 var m=g.scene;g.animations=null;lite(m);
@@ -131,13 +144,13 @@ var zf=(bx.max.z-cr.z)*k,zc=-6.45-zf;
 m.scale.setScalar(k);m.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
 var w=new T.Group();w.add(m);w.position.set(cellx,0,zc);GS[0].add(w);
 hud(tag+' OK',4000);
-}catch(e){hud(tag+' ERR',6000)}
+if(next)setTimeout(next,600);
+}catch(e){hud(tag+' ERR',6000);if(next)setTimeout(next,500)}
 },undefined,function(){ui++;go()});
 }
 go();
 }
-loadInto('alein_walkin.glb','ALIEN',0);
-loadInto('star_track_captin.glb','CAPTAIN',2.1);
+loadInto('alein_walkin.glb','ALIEN',0,function(){loadInto('star_track_captin.glb','CAPTAIN',2.1)});
 }
 function tick(){
 requestAnimationFrame(tick);
