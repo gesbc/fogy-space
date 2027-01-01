@@ -152,10 +152,13 @@ if(dz*k>.6)k=(.6/dz)*k;
 if(dx*k>1.8)k=(1.8/dx)*k;
 var zf=(bx.max.z-cr.z)*k,zc=-6.45-zf;
 m.scale.setScalar(k);m.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
+var pg=[],pi;
+for(pi=0;pi<GS.length;pi++){if(GS[pi].children&&GS[pi].children.length>30)pg.push(GS[pi])}
+if(!pg.length)pg=[GS[0]];
 var w=new T.Group();w.add(m);
-try{var cm3=window._cm,dv3=new T.Vector3();cm3.getWorldDirection(dv3);w.position.copy(cm3.position).addScaledVector(dv3,1.3);w.position.y=0}catch(e){w.position.set(0,0,-1.5)}
+try{pg[0].updateMatrixWorld(true);var wp=new T.Vector3(cellx,0,zc);pg[0].localToWorld(wp);w.position.copy(wp)}catch(e){w.position.set(0,0,-1.5)}
 sc.add(w);
-hud(tag+' OK k'+k.toFixed(2)+' h'+h.toFixed(1)+' n'+GS.length+' at'+w.position.x.toFixed(1)+','+w.position.z.toFixed(1),0);
+hud(tag+' OK k'+k.toFixed(2)+' h'+h.toFixed(1)+' n'+GS.length+' r'+pg.length+' at'+w.position.x.toFixed(1)+','+w.position.z.toFixed(1),0);
 if(next)setTimeout(next,600);
 }catch(e){hud(tag+' ERR',6000);if(next)setTimeout(next,500)}
 });
