@@ -91,6 +91,7 @@ cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
 var nt=new T.CanvasTexture(cv);nt.flipY=tx.flipY;nt.wrapS=tx.wrapS;nt.wrapT=tx.wrapT;
 if(tx.colorSpace!==undefined)nt.colorSpace=tx.colorSpace;
 nt.needsUpdate=true;mt[kk]=nt;
+}
 }catch(e){}
 }
 }catch(e){}
