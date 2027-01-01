@@ -67,7 +67,6 @@ try{
 var d=document.getElementById('alh');
 if(!d){d=document.createElement('div');d.id='alh';d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99998;font:bold 11px monospace;color:#9fe8ff;background:rgba(4,10,20,.7);padding:3px 7px;border-radius:6px;pointer-events:none';document.body.appendChild(d)}
 d.textContent=t;
-if(off)setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},off);
 }catch(e){}
 }
 function lite(m,done){
