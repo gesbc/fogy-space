@@ -62,7 +62,7 @@ var px=uv.x*320;
 for(var i=0;i<n;i++){var bx=8+i*76;if(px>=bx&&px<=bx+64){tsel=(tsel===i?-1:i);return}}
 },true);
 // ---- alien in the BRIG cells (loads ONCE, never retries) ----
-function hud(t,off){
+function hud(t,off){return;
 try{
 var d=document.getElementById('alh');
 if(!d){d=document.createElement('div');d.id='alh';d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99998;font:bold 11px monospace;color:#9fe8ff;background:rgba(4,10,20,.7);padding:3px 7px;border-radius:6px;pointer-events:none';document.body.appendChild(d)}
