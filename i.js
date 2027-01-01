@@ -100,7 +100,7 @@ try{
 var im=tx.image,w=im.width||512,h=im.height||512,s2=128/Math.max(w,h),cv=document.createElement('canvas');
 cv.width=Math.max(1,Math.round(w*s2));cv.height=Math.max(1,Math.round(h*s2));
 cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
-var nt=new T.CanvasTexture(cv);nt.flipY=tx.flipY;nt.wrapS=tx.wrapS;nt.wrapT=tx.wrapT;
+var nt=new window.THREE.CanvasTexture(cv);nt.flipY=tx.flipY;nt.wrapS=tx.wrapS;nt.wrapT=tx.wrapT;
 if(tx.colorSpace!==undefined)nt.colorSpace=tx.colorSpace;
 nt.needsUpdate=true;mt[kk]=nt;try{tx.dispose()}catch(e){}
 }catch(e){}
