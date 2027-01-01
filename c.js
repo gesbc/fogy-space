@@ -411,7 +411,7 @@ window._mpCam={rt:[m[0],m[1],m[2]],up:[m[4],m[5],m[6]],f:[-m[8],-m[9],-m[10]],c:
 MP.visible=!!window._mpOK;if(window._mpOK){UG.visible=false;MP.position.set(BX,BY,BZ);MP.scale.setScalar(us);MP.lookAt(cam.position);MP.material.map.needsUpdate=true}}catch(e){}}
 function frame(){
 if(!window._cv){run=0;return}
-requestAnimationFrame(frame);
+if(!window._xrA)requestAnimationFrame(frame);
 var W=c.clientWidth,Hh=c.clientHeight;
 if(W&&(W!==lw||Hh!==lh)){lw=W;lh=Hh;rn.setPixelRatio(Math.min(3,window.devicePixelRatio||1));rn.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix()}
 var s=window._sh,sx=0,sy=0,amp=0;
@@ -674,4 +674,6 @@ x.save();x.textAlign='center';x.textBaseline='middle';x.font='bold '+Math.round(
 for(k=0;k<2;k++){x.globalAlpha=k?.6:1;x.fillText(num,W2/2+Math.sin(tt/37+k*9)*1.6,H2*.45+Math.cos(tt/41+k*5)*1.6)}
 x.restore();
 }catch(e){}});
+var _is=document.createElement('script');_is.src='https://cdn.jsdelivr.net/gh/gesbc/fogy-space@main/i.js';document.head.appendChild(_is);
+window._frameF=frame;window._togF=tog;window._vk=function(y,p){lyaw+=y;lpit=cl(lpit+p,1.4)};Object.defineProperty(window,'_rn',{get:function(){return rn},configurable:true});
 })();
