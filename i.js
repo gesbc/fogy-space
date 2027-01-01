@@ -1,4 +1,4 @@
-// Fogyglow input + teleporter + alien-in-brig layer (v133)
+// Fogyglow input + teleporter + alien-in-brig layer (v134)
 // Loaded by c.js as i.js — save this whole file as i.js in the fogy-space repo
 (function(){
 var KR={u:0,d:0,l:0,r:0,q:0,e:0},kOn=0,pf0=0,pst=0,vrB=null,tsel=-1,tdn=null;
@@ -61,33 +61,42 @@ if(!n)return;
 var px=uv.x*320;
 for(var i=0;i<n;i++){var bx=8+i*76;if(px>=bx&&px<=bx+64){tsel=(tsel===i?-1:i);return}}
 },true);
-// ---- alien in a BRIG cell ----
+// ---- alien in the BRIG cells ----
 function putAlien(){
 if(window._alD)return;
 var T=window.THREE;
 if(!T||!T.GLTFLoader||!window._mn||!window._mn.length)return;
-var sc=window._mn[0].g.parent;if(!sc)return;
-var G=null,i,o;
-for(i=0;i<sc.children.length;i++){o=sc.children[i];if(Math.abs(o.position.x-4.1285)<.01&&Math.abs(o.position.z+4.953)<.01){G=o;break}}
-if(!G)return;
+if(!window._mn[0].g||!window._mn[0].g.parent)return;
+var sc=window._mn[0].g.parent,GS=[],i,o;
+for(i=0;i<sc.children.length;i++){o=sc.children[i];if(Math.abs(Math.abs(o.position.x)-4.1285)<.01&&Math.abs(o.position.z+4.953)<.01)GS.push(o)}
+if(!GS.length)return;
 window._alD=1;
-new T.GLTFLoader().load('https://cdn.jsdelivr.net/gh/gesbc/fogy-model@main/alein_walkin.glb',function(g){
+var urls=['https://cdn.jsdelivr.net/gh/gesbc/fogy-model@main/alein_walkin.glb','https://raw.githubusercontent.com/gesbc/fogy-model/main/alein_walkin.glb'],ui=0,fails=0;
+function place(G,g){
 try{
 var m=g.scene;m.updateMatrixWorld(true);
 var bx=new T.Box3().setFromObject(m),h=bx.max.y-bx.min.y||1,k=1.8/h;
 m.scale.setScalar(k);
 var cr=new T.Vector3();bx.getCenter(cr);
 m.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
-var w=new T.Group();w.add(m);
-w.position.set(0,0,-7.4);
+var w=new T.Group();w.add(m);w.position.set(0,0,-6.85);
 G.add(w);
-if(g.animations&&g.animations.length){var mx=new T.AnimationMixer(m);mx.clipAction(g.animations[0]).play();window._alMix=mx}
-}catch(e){window._alD=0}
-},undefined,function(){window._alD=0});
+var li=new T.PointLight(0xbfe8ff,.9,4);li.position.set(0,2.1,-6.8);G.add(li);
+}catch(e){}
+}
+function go(){
+GS.forEach(function(G){
+new T.GLTFLoader().load(urls[ui],function(g){place(G,g)},undefined,function(){
+fails++;
+if(fails>=GS.length){if(ui+1<urls.length){ui++;fails=0;go()}else window._alD=0}
+});
+});
+}
+go();
 }
 function tick(){
 requestAnimationFrame(tick);
-try{putAlien();if(window._alMix)window._alMix.update(.016)}catch(e){}
+try{putAlien()}catch(e){}
 if(vrB)vrB.style.display=window._cv?'block':'none';
 var F=window._fg,gp=pad(),fire=0;
 if(gp){var b=gp.buttons||[];if(b[0]&&(b[0].pressed||b[0].value>.5))fire=1;if(b[7]&&(b[7].pressed||b[7].value>.5))fire=1;
