@@ -152,6 +152,7 @@ if(dz*k>.6)k=(.6/dz)*k;
 if(dx*k>1.8)k=(1.8/dx)*k;
 var zf=(bx.max.z-cr.z)*k,zc=-6.45-zf;
 m.scale.setScalar(k);m.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
+var rad=Math.max(dx*k,dz*k)*.5;
 var pg=[],pi;
 for(pi=0;pi<GS.length;pi++){if(GS[pi].children&&GS[pi].children.length>30)pg.push(GS[pi])}
 if(!pg.length)pg=[GS[0]];
@@ -159,7 +160,7 @@ var w=new T.Group();w.add(m);
 try{pg[0].add(w);w.position.set(cellx,0,zc)}catch(e){w.position.set(0,0,-1.5);sc.add(w)}
 var ANW=null;
 try{if(ANI.length){for(var ak=0;ak<ANI.length;ak++){try{ANI[ak].tracks=ANI[ak].tracks.filter(function(tr){return !/\.position$/.test(tr.name)})}catch(e){}}var wi=0,ii=-1;for(var ak2=0;ak2<ANI.length;ak2++){var nmk=''+(ANI[ak2].name||'');if(/walk/i.test(nmk))wi=ak2;if(/idle|stand|wait|breath/i.test(nmk))ii=ak2}var mx=new T.AnimationMixer(m),wA=mx.clipAction(ANI[wi]);wA.play();var iA=null;if(ii>=0&&ii!==wi){iA=mx.clipAction(ANI[ii]);iA.play();iA.setEffectiveWeight(0)}ANW={mx:mx,wA:wA,iA:iA};AMIX.push(mx)}}catch(e){}
-var MV=null;try{MV={w:w,a:Math.random()*6.28,ch:1.5+Math.random()*2,lo:cellx-.98,hi:cellx+.98,zl:-8.88,zh:-6.6,ob:[[cellx-.42,cellx+.42,-8.94,-7.04],[cellx+.56,cellx+1.14,-8.97,-8.53]],bm:m,nr:0,alt:null,an:ANW,st:0,tmr:0,cool:0};MOVS.push(MV)}catch(e){}
+var MV=null;try{MV={w:w,a:Math.random()*6.28,ch:1.5+Math.random()*2,lo:cellx-1.02+rad,hi:cellx+1.02-rad,zl:-8.92+rad,zh:-6.6,ob:[[cellx-.42,cellx+.42,-8.94,-7.04],[cellx+.56,cellx+1.14,-8.97,-8.53]],bm:m,nr:0,alt:null,an:ANW,st:0,tmr:0,cool:0};MOVS.push(MV)}catch(e){}
 if(tag==='CAPTAIN')try{loadMad(w,MV)}catch(e){}
 hud(tag+' OK k'+k.toFixed(2)+' h'+h.toFixed(1)+' n'+GS.length+' r'+pg.length+' at'+w.position.x.toFixed(1)+','+w.position.z.toFixed(1),0);
 if(next)setTimeout(next,600);
