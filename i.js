@@ -214,7 +214,7 @@ setInterval(function(){for(var i=0;i<MOVS.length;i++){var m=MOVS[i];if(!m.rel){m
 function aw(mv,on){var a=mv.an;if(!a)return;try{if(a.iA){if(on){a.iA.fadeOut(.2);a.wA.reset().fadeIn(.2).play()}else{a.wA.fadeOut(.2);a.iA.reset().fadeIn(.2).play()}}else{a.wA.paused=!on}}catch(e){}}
 var AMIX=[],MOVS=[],_pm=0;
 function wOk(x,z){if(Math.abs(x)<=2.22&&z<=-0.10&&z>=-4.68)return 1;if(Math.abs(x)<=3.03&&z<=-4.82&&z>=-6.20)return 1;if(Math.abs(x)<=.70&&z<=-4.58&&z>=-4.92)return 1;if(Math.abs(x)<=.40&&z<=-0.02&&z>=-0.16)return 1;if(Math.abs(x)<=.50&&z>=-.10&&z<=1.5)return 1;return 0}
-function wWOk(x,z){try{if(window._bg&&window._fgIn&&window.THREE){var v=new window.THREE.Vector3(x,0,z);window._bg.localToWorld(v);if(window._fgIn(v.x,v.z))return 1}}catch(e){}return wOk(x,z)}
+function wWOk(x,z){if(wOk(x,z))return 1;if(z<1.5)return 0;try{if(window._bg&&window._fgIn&&window.THREE){var v=new window.THREE.Vector3(x,0,z);window._bg.localToWorld(v);if(window._fgIn(v.x,v.z))return 1}}catch(e){}return 0}
 function navPick(m){var k,ox,oz,i,ob,bad,z,zs=[[2.0,-4.45,-0.35],[2.95,-6.05,-4.95],[.42,-.05,1.3]],T2=window.THREE;for(k=0;k<24;k++){if(window._bg&&window._fgIn&&T2&&k<18){var wx3=(Math.random()*2-1)*3.7,wz3=-7.2+Math.random()*10.4;if(!window._fgIn(wx3,wz3))continue;var vv=new T2.Vector3(wx3,0,wz3);window._bg.worldToLocal(vv);ox=vv.x;oz=vv.z}else{z=zs[(Math.random()*zs.length)|0];ox=(Math.random()*2-1)*z[0];oz=z[1]+Math.random()*(z[2]-z[1])}bad=0;if(!wWOk(ox,oz))bad=1;if(!bad&&m.ob)for(i=0;i<m.ob.length;i++){ob=m.ob[i];if(ox>ob[0]-.2&&ox<ob[1]+.2&&oz>ob[2]-.2&&oz<ob[3]+.2){bad=1;break}}if(!bad)break}m.tx=ox;m.tz=oz}
 function buildFurn(){
 var out=[];try{
