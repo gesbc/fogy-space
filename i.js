@@ -155,6 +155,7 @@ var cr=new T.Vector3();bx.getCenter(cr);
 var dz=bx.max.z-bx.min.z||1,dx=bx.max.x-bx.min.x||1;
 if(dz*k>.6)k=(.6/dz)*k;
 if(dx*k>1.8)k=(1.8/dx)*k;
+if(tag==='ALIEN')k*=2;
 var zf=(bx.max.z-cr.z)*k,zc=-6.45-zf;
 m.scale.setScalar(k);m.position.set(-cr.x*k,-bx.min.y*k,-cr.z*k);
 var rad=Math.max(dx*k,dz*k)*.5;
@@ -191,6 +192,7 @@ var cr2=new T.Vector3();bx2.getCenter(cr2);
 var dz2=bx2.max.z-bx2.min.z||1,dx2=bx2.max.x-bx2.min.x||1;
 if(dz2*k2>.6)k2=(.6/dz2)*k2;
 if(dx2*k2>1.8)k2=(1.8/dx2)*k2;
+if(/alein/i.test(mf2))k2*=2;
 m2.scale.setScalar(k2);m2.position.set(-cr2.x*k2,-bx2.min.y*k2,-cr2.z*k2);
 m2.visible=false;w.add(m2);
 if(AN2.length){if(slot!=='dm'){for(var ai=0;ai<AN2.length;ai++){try{AN2[ai].tracks=AN2[ai].tracks.filter(function(tr){return !/\.position$/.test(tr.name)})}catch(e){}}}var mx2=new T.AnimationMixer(m2);if(slot==='dm'){var ac2=mx2.clipAction(AN2[0]);ac2.setLoop(T.LoopOnce,1);ac2.clampWhenFinished=true;if(MV)MV.dmA=ac2}else{var ac3=mx2.clipAction(AN2[0]);ac3.play();if(MV&&slot==='lm')MV.lmA=ac3}AMIX.push(mx2)}
