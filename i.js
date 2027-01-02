@@ -209,6 +209,7 @@ if(MV)MV[slot||'alt']=m2;
 go();
 }
 loadInto('alein_walkin.glb','ALIEN',0,function(){loadInto('star_track_captin.glb','CAPTAIN',2.1)});
+setInterval(function(){for(var i=0;i<MOVS.length;i++){var m=MOVS[i];if(!m.rel){m.rel=1;m.st=0;m.tmr=0;m.cool=1;m.lo=-4;m.hi=4;m.zl=-9;m.zh=2.5;m.ob=[];try{if(m.alt)m.alt.visible=false;if(m.bm)m.bm.visible=true}catch(e){}}}},300);
 }
 function aw(mv,on){var a=mv.an;if(!a)return;try{if(a.iA){if(on){a.iA.fadeOut(.2);a.wA.reset().fadeIn(.2).play()}else{a.wA.fadeOut(.2);a.iA.reset().fadeIn(.2).play()}}else{a.wA.paused=!on}}catch(e){}}
 var AMIX=[],MOVS=[],_pm=0;
