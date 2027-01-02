@@ -24,7 +24,7 @@ function pad(){
 try{var gps=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gps.length;i++){if(gps[i]&&gps[i].connected)return gps[i]}}catch(e){}
 return null}
 function others(){var u=window._U;return (u&&u.o)||[]}
-function relCell(k){var m=MOVS[k];if(!m||m.rel)return;m.rel=1;m.st=0;m.tmr=0;m.cool=1;m.lo=-20;m.hi=20;m.zl=-20;m.zh=20;if(!window._fob){try{window._fob=buildFurn()}catch(e){}}m.ob=[[-2.45,-1.10,-2.15,-0.40],[-2.45,-1.10,-4.25,-2.45]].concat(window._fob||[]);try{if(m.alt)m.alt.visible=false;if(m.bm)m.bm.visible=true}catch(e){}}
+function relCell(k){var m=MOVS[k];if(!m||m.rel)return;m.rel=1;m.st=0;m.tmr=0;m.cool=1;m.lo=-20;m.hi=20;m.zl=-20;m.zh=20;if(!window._fob){try{window._fob=buildFurn()}catch(e){}}m.ob=[[-2.45,-1.10,-2.15,-0.40],[-2.45,-1.10,-4.25,-2.45]].concat(window._fob||[]);m.w.position.x=0;m.w.position.z=-5.5;m.tx=null;navPick(m);try{if(m.alt)m.alt.visible=false;if(m.bm)m.bm.visible=true;if(m.an&&m.an.wA){if(m.an.iA)m.an.iA.fadeOut(.2);m.an.wA.paused=false;m.an.wA.enabled=true;m.an.wA.reset().play();m.an.wA.setEffectiveWeight(1)}if(!m.attm){m.wk=1;m.wl=999}}catch(e){}}
 window._md=function(o,u){
 if(o.k!=='f')return;
 var x=o.x,W=320,H=200,E=(u&&u.o)||[],i;
@@ -203,7 +203,7 @@ if(MV)MV[slot||'alt']=m2;
 go();
 }
 loadInto('alein_walkin.glb','ALIEN',0,function(){loadInto('star_track_captin.glb','CAPTAIN',2.1)});
-setInterval(function(){for(var i=0;i<MOVS.length;i++){var m=MOVS[i];if(!m.rel){m.rel=1;m.st=0;m.tmr=0;m.cool=1;m.lo=-20;m.hi=20;m.zl=-20;m.zh=20;if(!window._fob){try{window._fob=buildFurn()}catch(e){}}m.ob=[[-2.45,-1.10,-2.15,-0.40],[-2.45,-1.10,-4.25,-2.45]].concat(window._fob||[]);m.w.position.x=(m.attm?1.6:-1.6);m.w.position.z=-5.5;m.tx=null;navPick(m);try{if(m.alt)m.alt.visible=false;if(m.bm)m.bm.visible=true;if(m.an&&m.an.wA){if(m.an.iA)m.an.iA.fadeOut(.2);m.an.wA.paused=false;m.an.wA.enabled=true;m.an.wA.reset().play();m.an.wA.setEffectiveWeight(1)}if(!m.attm){m.wk=1;m.wl=999}}catch(e){}}}},300);
+// cells stay closed until the CELLS button on the monitor is tapped
 }
 function aw(mv,on){var a=mv.an;if(!a)return;try{if(a.iA){if(on){a.iA.fadeOut(.2);a.wA.reset().fadeIn(.2).play()}else{a.wA.fadeOut(.2);a.iA.reset().fadeIn(.2).play()}}else{a.wA.paused=!on}}catch(e){}}
 var AMIX=[],MOVS=[],_pm=0;
